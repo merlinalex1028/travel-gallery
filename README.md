@@ -82,7 +82,7 @@
 
 ### 版本更新记录
 
-[双语更新日志](CHANGELOG.md)按版本记录变更、升级兼容性和已知限制。从 v0.1.2 起，GitHub Release 正文展示对应版本的中英文说明，并附带 `CHANGELOG.md`、与正文一致的 `RELEASE-NOTES.md` 和 `SHA256SUMS.txt`。平台安装要求、签名状态、应用内更新渠道及校验步骤也会在正文列明；应用内更新提示使用同一份说明。
+[双语更新日志](CHANGELOG.md)按版本记录 App 的新功能、体验调整和修复，以及影响使用的兼容性与已知问题。从 v0.1.2 起，GitHub Release 页面和应用内更新提示提供对应版本的中英文说明；页面另列安装要求、签名状态及校验步骤，可下载 `CHANGELOG.md`、`RELEASE-NOTES.md` 和 `SHA256SUMS.txt`。
 
 ### 检查与安装更新
 

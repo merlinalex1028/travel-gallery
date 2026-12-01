@@ -44,7 +44,9 @@ macOS 更新附件是 `.app.tar.gz`（DMG 继续用于首次安装）；Windows 
 
 根目录 [`CHANGELOG.md`](../CHANGELOG.md)是版本说明的唯一内容来源。每次发版先在同一提交中新增 `## [版本号] - YYYY-MM-DD` 条目，版本号不带 `v`，支持预发布后缀；日期使用该次计划发布的日期。保留 `## [Unreleased]` 供日常积累，不能拿未发布内容替代指定版本。
 
-条目必须依次提供 `### 简体中文` 和 `### English`，每种语言至少有一条具体变更。按适用情况记录 Added / Changed / Deprecated / Removed / Fixed / Security；另外说明升级与兼容性、已知问题或限制。涉及破坏性变化、数据库迁移、数据备份与回退、平台支持变更时必须明确写出；没有时如实写明。不要粘贴原始 Git 日志，不把待办、推测或未验证能力当作已实现。历史版本根据对应 tag 和 Release 记录补记，不移动旧 tag，也不伪造历史验证结果。
+条目必须依次提供 `### 简体中文` 和 `### English`，每种语言至少有一条具体的 App 变更。面向使用者按适用情况记录 Added / Changed / Deprecated / Removed / Fixed / Security；只在影响使用时补充升级兼容性、已知问题或限制。涉及破坏性变化、数据库迁移、数据备份与回退、平台支持变更时必须明确写出；没有相关变化时不必添加空分类或重复通用限制。
+
+`CHANGELOG.md` 不记录 Git 管理、发布自动化、附件生成、开发约束、测试或验收过程、官网及文档维护。这些内容保留在本指南或被忽略的内部记录中，不能作为 App 功能变化写进 Release 或应用更新提示。必要的安装、签名及校验信息由 Release 的独立安装段落说明。不要粘贴原始 Git 日志，不把待办、推测或未验证能力当作已实现。历史 App 变更根据对应 tag 和 Release 记录补记，不移动旧 tag，也不伪造历史验证结果。
 
 本地创建 tag 前检查：
 
@@ -57,7 +59,9 @@ node --test scripts/tests/release.test.mjs scripts/tests/media-tools-build.test.
 
 发布脚本将条目与本次实际签名模式、正式/预发布渠道、平台要求、升级与备份说明、SHA-256 校验步骤及源码提交组成中英双语 `RELEASE-NOTES.md`，以 `--notes-file` 写入 GitHub Release 正文，同时写入应用更新清单的 `notes`。附件另含 tag 中的完整 `CHANGELOG.md`；两份 Markdown 都纳入 `SHA256SUMS.txt`。不要在网页上另写一份与已提交内容不同的正文。
 
-可变 Release 重试会更新正文与说明附件；不可变 Release 仍拒绝覆盖，修正内容或构建须发布新版本。两个平台和校验全部成功前只保留草稿；构建失败不宣称 Release 成功，也不将旧附件当作新版本。Release 发布成功后须确认说明、附件、下载链接及官网版本入口均对应本次 tag。
+可变 Release 重试会更新正文与说明附件；不可变 Release 仍拒绝重建或覆盖附件，构建修正须发布新版本。两个平台和校验全部成功前只保留草稿；构建失败不宣称 Release 成功，也不将旧附件当作新版本。Release 发布成功后须确认说明、附件、下载链接及官网版本入口均对应本次 tag。
+
+已发布版本的文字勘误先提交到 `CHANGELOG.md`，保持 tag、安装包、更新包、签名和平台构建记录不变。对于可变 Release，同步正文、`CHANGELOG.md`、`RELEASE-NOTES.md`、`latest.json.notes`，仅重算变更说明文件和更新清单的 SHA-256；核对其余附件哈希未变，并将版本记录链接指向勘误提交。更新前后读取远端状态，防止覆盖并发改动。GitHub 允许编辑不可变 Release 的正文，但不允许替换附件；此时正文与历史附件可能不同，必须说明实际范围，不宣称已同步附件或应用更新提示，也不通过移动 tag 或重发安装包修正文案。参见 [GitHub Release 编辑规则](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository#editing-a-release)。
 
 ### 创建 tag
 

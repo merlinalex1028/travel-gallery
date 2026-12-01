@@ -80,7 +80,7 @@ Stable and prerelease builds are identified by the download entry. Read [Install
 
 ### Release history
 
-The [bilingual changelog](CHANGELOG.md) records changes, upgrade compatibility and known limitations by version. Starting with v0.1.2, each GitHub Release displays the version's Chinese and English notes and includes `CHANGELOG.md`, a `RELEASE-NOTES.md` matching the body, and `SHA256SUMS.txt`. The body also lists platform requirements, signing status, update channels and verification steps. In-app updates show the same notes.
+The [bilingual changelog](CHANGELOG.md) records new app features, experience changes and fixes, plus compatibility and known issues that affect use. Starting with v0.1.2, GitHub Release pages and in-app update prompts provide the version's Chinese and English notes. Release pages list installation requirements, signing status and verification steps separately, with downloadable `CHANGELOG.md`, `RELEASE-NOTES.md` and `SHA256SUMS.txt`.
 
 ### Checking and installing updates
 

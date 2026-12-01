@@ -181,10 +181,10 @@ ${changes}
 - **macOS**：Apple Silicon（arm64），macOS 13+；下载 DMG，拖入「应用程序」后从该目录启动。${mode === 'unsigned' ? '采用 ad-hoc 完整性签名，未经 Apple 公证，不具备系统信任的发布者签名。' : '采用 Developer ID 签名，已公证并附加票据。'}
 - **Windows**：x64，Windows 10 / 11；下载 setup.exe，包含离线 WebView2 安装器。${mode === 'unsigned' ? '未做 Authenticode 发布者签名。' : '采用带时间戳的 Authenticode 发布者签名。'}
 - **系统提示**：${mode === 'unsigned' ? 'Gatekeeper 或 SmartScreen 可能要求手动确认；请先核对校验值并按安装指南操作，无需关闭系统的全局安全功能。' : '组织策略或本机设置仍可能要求安装授权。'}
-- **应用内更新**：附带签名更新包、.sig 和 latest.json；客户端验证完整性、来源及绑定版本。更新签名不替代操作系统发布者签名。
+- **应用内更新**：安装前会验证更新包的完整性、来源和版本。更新签名不替代操作系统发布者签名。
 - **升级与数据**：安装前保存编辑，完成或取消全部后台任务（含暂停任务），备份资料库与原始媒体。覆盖安装沿用资料库，不重置整理记录；资料库备份不包含原始照片、视频或独立模型包。旧版没有更新入口时请手动安装。降级兼容性未验证，回退前请保留与旧版匹配的备份。
 - **下载与校验**：使用本 Release 的安装包；Source code ZIP / tar.gz 是源码，不能直接安装。将对应安装包与 SHA256SUMS.txt 下载到同一目录，在 macOS 使用 \`shasum -a 256 文件名\`，Windows PowerShell 使用 \`Get-FileHash 文件名 -Algorithm SHA256\`，与清单中的值逐项比对；不匹配时停止安装。
-- **说明文件**：CHANGELOG.md 保存版本历史；RELEASE-NOTES.md 与本页正文一致。安装细节见[中文指南](https://merlinalex1028.github.io/travel-gallery/guide.html#install)。
+- **安装指南**：详细操作见[中文指南](https://merlinalex1028.github.io/travel-gallery/guide.html#install)。
 
 ### English
 
@@ -192,10 +192,10 @@ ${changes}
 - **macOS**: Apple Silicon (arm64), macOS 13+. Download the DMG, drag the app into Applications and launch it from there. ${mode === 'unsigned' ? 'Ad-hoc integrity signing only, without Apple notarization or a system-trusted publisher signature.' : 'Developer ID signed, notarized and stapled.'}
 - **Windows**: x64, Windows 10 / 11. Download setup.exe; an offline WebView2 installer is included. ${mode === 'unsigned' ? 'No Authenticode publisher signature.' : 'Authenticode signed and timestamped.'}
 - **System prompts**: ${mode === 'unsigned' ? 'Gatekeeper or SmartScreen may require manual approval. Verify checksums and follow the installation guide; do not disable global system security.' : 'Organization policies or local settings may still require installation approval.'}
-- **In-app updates**: Signed updater artifacts, .sig files and latest.json are included. The client checks integrity, origin and the bound version. Updater signing does not replace OS publisher signing.
+- **In-app updates**: The app verifies the update's integrity, origin and version before installation. Updater signing does not replace OS publisher signing.
 - **Upgrades and data**: Save edits, finish or cancel all background tasks (including paused tasks), and back up the catalog and original media first. Installing over an existing version keeps the catalog and organization records. Catalog backups exclude originals and separate model packages. Install manually if the older app has no update setting. Downgrade compatibility is unverified; retain a backup compatible with the older version before reverting.
 - **Downloads and checksums**: Use this Release's installer assets. Source code ZIP / tar.gz archives are not installers. Download the installer and SHA256SUMS.txt into the same folder. Run \`shasum -a 256 FILENAME\` on macOS or \`Get-FileHash FILENAME -Algorithm SHA256\` in Windows PowerShell, and compare the result with the manifest. Stop if they differ.
-- **Documents**: CHANGELOG.md contains version history; RELEASE-NOTES.md matches this page. See the [English installation guide](https://merlinalex1028.github.io/travel-gallery/en/guide.html#install).
+- **Installation guide**: See the [English installation guide](https://merlinalex1028.github.io/travel-gallery/en/guide.html#install) for detailed steps.
 
 **源码提交 / Source commit**: [\`${commit}\`](${repository}/commit/${commit})
 **版本记录 / Version history**: [CHANGELOG.md](${repository}/blob/${tag}/CHANGELOG.md)
