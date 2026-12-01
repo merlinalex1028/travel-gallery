@@ -73,8 +73,8 @@ const chips = computed(() =>
                           )[key] ?? key),
     })),
 );
-function quick(kind: string) {
-  lib.filter.mediaKinds = kind ? [kind as 'image' | 'video'] : undefined;
+function quick(kind: '' | 'image') {
+  lib.filter.mediaKinds = kind ? [kind] : undefined;
   void lib.search();
 }
 function remove(key: string) {
@@ -87,9 +87,7 @@ function remove(key: string) {
     <div class="segmented">
       <button :class="{ active: !lib.filter.mediaKinds?.length }" @click="quick('')">{{ tr('全部') }}</button
       ><button :class="{ active: lib.filter.mediaKinds?.[0] === 'image' }" @click="quick('image')">
-        {{ tr('照片') }}</button
-      ><button :class="{ active: lib.filter.mediaKinds?.[0] === 'video' }" @click="quick('video')">
-        {{ tr('视频') }}
+        {{ tr('照片') }}
       </button>
     </div>
     <div class="toolbar-right">

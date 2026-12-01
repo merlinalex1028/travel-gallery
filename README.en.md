@@ -90,6 +90,8 @@ If an older app has no update setting, install a release containing this feature
 
 ### Live Photo pairing and preview
 
+The library toolbar offers **All / Photos**, with no separate **Video** tab. Live Photos remain available through their photo cards and the viewer's `LIVE` badge.
+
 For unmodified originals exported by Apple Photos, Travel Gallery reads Apple content identifiers in JPG / JPEG / HEIC / HEIF and MOV files. Unique matches pair automatically. **Merge companions** is on by default and displays confirmed pairs as one card labeled `LIVE · 2`. Matching names in the same folder without valid identifiers are candidates and need confirmation in **Photo details → Companion media → Confirm pairing**.
 
 The viewer has a small `LIVE` badge at the top left. Hover over it to play the confirmed MOV silently once in the same frame. Leaving stops playback and restores the photo. The clip does not loop while you hover; leave and re-enter to replay. Focus the badge and press Enter / Space, or tap on a touch screen, to play or stop. Changing photos or closing the viewer stops playback. Candidates do not play or confirm automatically; reviews still apply to the current photo. Playback depends on local decoding. Retry or open the companion MOV in the system app if needed. This previews the companion video without Apple's native press-and-transition effects.
