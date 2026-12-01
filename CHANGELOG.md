@@ -6,6 +6,8 @@ Notable app features, changes, fixes, and compatibility or known issues that aff
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-01
+
 ### 简体中文
 
 #### 修复
@@ -17,6 +19,8 @@ Notable app features, changes, fixes, and compatibility or known issues that aff
 #### Fixed
 
 - In-app release notes now render Markdown headings, lists, emphasis and code in a separate dialog instead of showing raw Markdown inline in Settings.
+
+**完整差异 / Full comparison**: [v0.1.2...v0.1.3](https://github.com/merlinalex1028/travel-gallery/compare/v0.1.2...v0.1.3)
 
 ## [0.1.2] - 2026-12-01
 
@@ -106,7 +110,8 @@ Notable app features, changes, fixes, and compatibility or known issues that aff
 - Supports macOS Apple Silicon (macOS 13+) and Windows x64 (Windows 10 / 11). Linux and Intel Mac installers are not provided.
 - Core browsing and organization work offline; optional updates connect to GitHub. Local AI and closed-eye hints are off by default and require separately imported model packages.
 
-[Unreleased]: https://github.com/merlinalex1028/travel-gallery/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/merlinalex1028/travel-gallery/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/merlinalex1028/travel-gallery/releases/tag/v0.1.3
 [0.1.2]: https://github.com/merlinalex1028/travel-gallery/releases/tag/v0.1.2
 [0.1.1]: https://github.com/merlinalex1028/travel-gallery/releases/tag/v0.1.1
 [0.1.0]: https://github.com/merlinalex1028/travel-gallery/releases/tag/v0.1.0
