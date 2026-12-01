@@ -130,6 +130,78 @@ function validateCommit(commit) {
     throw new Error('Expected a resolved 40-character release commit SHA.');
 }
 
+export function releaseChangelog(markdown, tag) {
+  const version = releaseVersion(tag);
+  const headings = [...markdown.replaceAll('\r\n', '\n').matchAll(/^## (.+)$/gm)];
+  const matches = headings.filter((heading) => heading[1].startsWith(`[${version}]`));
+  if (matches.length !== 1) throw new Error(`Expected one CHANGELOG.md entry for ${tag}.`);
+  const heading = matches[0];
+  const date = heading[1].match(/^\[[^\]]+\] - (\d{4}-\d{2}-\d{2})$/)?.[1];
+  if (!date || Number.isNaN(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date)
+    throw new Error(`Expected a valid YYYY-MM-DD date for ${tag} in CHANGELOG.md.`);
+  const normalized = markdown.replaceAll('\r\n', '\n');
+  const next = headings[headings.indexOf(heading) + 1];
+  const body = normalized
+    .slice(heading.index + heading[0].length, next?.index ?? normalized.length)
+    .replace(/^\[[^\]\n]+\]: .+$/gm, '')
+    .trim();
+  const languages = [...body.matchAll(/^### (.+)$/gm)];
+  if (
+    languages.length !== 2 ||
+    languages[0][1] !== '简体中文' ||
+    languages[1][1] !== 'English' ||
+    /\b(?:TODO|TBD)\b|待填写|待补充/u.test(body)
+  )
+    throw new Error(`CHANGELOG.md entry for ${tag} needs complete 简体中文 and English sections.`);
+  for (let i = 0; i < languages.length; i++) {
+    const section = body.slice(
+      languages[i].index + languages[i][0].length,
+      languages[i + 1]?.index ?? body.length,
+    );
+    if (!/^- \S.+/m.test(section)) throw new Error(`Empty ${languages[i][1]} changelog for ${tag}.`);
+  }
+  return `## ${version} - ${date}\n\n${body}`;
+}
+
+export function releaseNotes(markdown, tag, commit, mode = releaseSigningMode()) {
+  validateCommit(commit);
+  const changes = releaseChangelog(markdown, tag);
+  releaseSigningMode(mode);
+  const repository = 'https://github.com/merlinalex1028/travel-gallery';
+  const prerelease = releaseVersion(tag).includes('-');
+  return `# Travel Gallery ${tag}
+
+${changes}
+
+## 安装与校验 / Installation and verification
+
+### 简体中文
+
+- **渠道**：${prerelease ? '预发布体验版，可能存在正式版没有的问题；需手动下载安装，不进入正式版自动更新渠道。' : '正式版；已安装且支持应用内更新的发行版可在「设置 → 应用更新」手动检查。自动检查默认关闭，下载与安装仍需确认。'}
+- **macOS**：Apple Silicon（arm64），macOS 13+；下载 DMG，拖入「应用程序」后从该目录启动。${mode === 'unsigned' ? '采用 ad-hoc 完整性签名，未经 Apple 公证，不具备系统信任的发布者签名。' : '采用 Developer ID 签名，已公证并附加票据。'}
+- **Windows**：x64，Windows 10 / 11；下载 setup.exe，包含离线 WebView2 安装器。${mode === 'unsigned' ? '未做 Authenticode 发布者签名。' : '采用带时间戳的 Authenticode 发布者签名。'}
+- **系统提示**：${mode === 'unsigned' ? 'Gatekeeper 或 SmartScreen 可能要求手动确认；请先核对校验值并按安装指南操作，无需关闭系统的全局安全功能。' : '组织策略或本机设置仍可能要求安装授权。'}
+- **应用内更新**：附带签名更新包、.sig 和 latest.json；客户端验证完整性、来源及绑定版本。更新签名不替代操作系统发布者签名。
+- **升级与数据**：安装前保存编辑，完成或取消全部后台任务（含暂停任务），备份资料库与原始媒体。覆盖安装沿用资料库，不重置整理记录；资料库备份不包含原始照片、视频或独立模型包。旧版没有更新入口时请手动安装。降级兼容性未验证，回退前请保留与旧版匹配的备份。
+- **下载与校验**：使用本 Release 的安装包；Source code ZIP / tar.gz 是源码，不能直接安装。将对应安装包与 SHA256SUMS.txt 下载到同一目录，在 macOS 使用 \`shasum -a 256 文件名\`，Windows PowerShell 使用 \`Get-FileHash 文件名 -Algorithm SHA256\`，与清单中的值逐项比对；不匹配时停止安装。
+- **说明文件**：CHANGELOG.md 保存版本历史；RELEASE-NOTES.md 与本页正文一致。安装细节见[中文指南](https://merlinalex1028.github.io/travel-gallery/guide.html#install)。
+
+### English
+
+- **Channel**: ${prerelease ? 'Prerelease for testing; it may contain issues absent from stable builds. Install manually; stable in-app updates do not install prereleases.' : 'Stable release. Installed release builds with update support can check in Settings → App updates. Automatic checks are off by default; downloads and installation require confirmation.'}
+- **macOS**: Apple Silicon (arm64), macOS 13+. Download the DMG, drag the app into Applications and launch it from there. ${mode === 'unsigned' ? 'Ad-hoc integrity signing only, without Apple notarization or a system-trusted publisher signature.' : 'Developer ID signed, notarized and stapled.'}
+- **Windows**: x64, Windows 10 / 11. Download setup.exe; an offline WebView2 installer is included. ${mode === 'unsigned' ? 'No Authenticode publisher signature.' : 'Authenticode signed and timestamped.'}
+- **System prompts**: ${mode === 'unsigned' ? 'Gatekeeper or SmartScreen may require manual approval. Verify checksums and follow the installation guide; do not disable global system security.' : 'Organization policies or local settings may still require installation approval.'}
+- **In-app updates**: Signed updater artifacts, .sig files and latest.json are included. The client checks integrity, origin and the bound version. Updater signing does not replace OS publisher signing.
+- **Upgrades and data**: Save edits, finish or cancel all background tasks (including paused tasks), and back up the catalog and original media first. Installing over an existing version keeps the catalog and organization records. Catalog backups exclude originals and separate model packages. Install manually if the older app has no update setting. Downgrade compatibility is unverified; retain a backup compatible with the older version before reverting.
+- **Downloads and checksums**: Use this Release's installer assets. Source code ZIP / tar.gz archives are not installers. Download the installer and SHA256SUMS.txt into the same folder. Run \`shasum -a 256 FILENAME\` on macOS or \`Get-FileHash FILENAME -Algorithm SHA256\` in Windows PowerShell, and compare the result with the manifest. Stop if they differ.
+- **Documents**: CHANGELOG.md contains version history; RELEASE-NOTES.md matches this page. See the [English installation guide](https://merlinalex1028.github.io/travel-gallery/en/guide.html#install).
+
+**源码提交 / Source commit**: [\`${commit}\`](${repository}/commit/${commit})
+**版本记录 / Version history**: [CHANGELOG.md](${repository}/blob/${tag}/CHANGELOG.md)
+`;
+}
+
 function sha256(file) {
   return createHash('sha256').update(readFileSync(file)).digest('hex');
 }
@@ -181,9 +253,16 @@ export function verifyReleaseArtifacts(directory, tag, commit, publicKey = updat
   validateCommit(commit);
   const files = [];
   const sums = [];
+  const changelogPath = path.join(directory, 'CHANGELOG.md');
+  const notesPath = path.join(directory, 'RELEASE-NOTES.md');
+  const notes = releaseNotes(readFileSync(changelogPath, 'utf8'), tag, commit);
+  if (readFileSync(notesPath, 'utf8') !== notes)
+    throw new Error(
+      'Release notes provenance mismatch: RELEASE-NOTES.md does not match CHANGELOG.md and release metadata.',
+    );
   const manifest = {
     version: releaseVersion(tag),
-    notes: `Travel Gallery ${tag}。安装前请完成或取消后台任务，更新保留本地资料库。`,
+    notes,
     platforms: {},
   };
   for (const platform of Object.keys(platforms)) {
@@ -233,6 +312,10 @@ export function verifyReleaseArtifacts(directory, tag, commit, publicKey = updat
   writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
   files.push(manifestPath);
   sums.push(`${sha256(manifestPath)}  latest.json`);
+  for (const file of [changelogPath, notesPath]) {
+    files.push(file);
+    sums.push(`${sha256(file)}  ${path.basename(file)}`);
+  }
   const checksum = path.join(directory, 'SHA256SUMS.txt');
   writeFileSync(checksum, `${sums.join('\n')}\n`);
   return [...files, checksum];
@@ -264,12 +347,15 @@ async function main() {
   const [command, platform] = process.argv.slice(2);
   const tag = process.env.RELEASE_TAG;
   const version = releaseVersion(tag);
-  if (command === 'resolve') {
+  if (command === 'check-changelog') {
+    console.log(releaseChangelog(readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8'), tag));
+  } else if (command === 'resolve') {
     const commit = run('git', ['rev-parse', '--verify', `refs/tags/${tag}^{commit}`]);
     validateCommit(commit);
     if (process.env.GITHUB_EVENT_NAME === 'push' && process.env.GITHUB_SHA !== commit) {
       throw new Error('Release tag moved after the push event.');
     }
+    releaseChangelog(run('git', ['show', `${commit}:CHANGELOG.md`]), tag);
     await existingRelease(tag);
     appendFileSync(process.env.GITHUB_OUTPUT, `tag=${tag}\nversion=${version}\ncommit=${commit}\n`);
   } else if (command === 'prepare') {
@@ -329,6 +415,11 @@ async function main() {
     console.log(JSON.stringify(collectArtifact(root, tag, process.env.RELEASE_COMMIT, platform), null, 2));
   } else if (command === 'publish') {
     const commit = process.env.RELEASE_COMMIT;
+    const changelog = readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8');
+    const notes = path.join(root, 'release-dist/RELEASE-NOTES.md');
+    const rendered = releaseNotes(changelog, tag, commit);
+    writeFileSync(path.join(root, 'release-dist/CHANGELOG.md'), changelog);
+    writeFileSync(notes, rendered);
     const files = verifyReleaseArtifacts(path.join(root, 'release-dist'), tag, commit);
     // Check the remote tag again after the potentially long native builds.
     requireEnvironment(['GH_TOKEN', 'GITHUB_REPOSITORY']);
@@ -344,18 +435,13 @@ async function main() {
     const repo = ['--repo', process.env.GITHUB_REPOSITORY];
     if (release) {
       run('gh', ['release', 'upload', tag, ...files, '--clobber', ...repo]);
+      run('gh', ['release', 'edit', tag, '--notes-file', notes, ...repo]);
     } else {
-      const notes = path.join(root, 'release-dist/RELEASE-NOTES.md');
-      writeFileSync(
-        notes,
-        `Travel Gallery ${tag}\n\nmacOS arm64 DMG: ${signingDescription('macos-arm64')}.\nWindows x64 installer: ${signingDescription('windows-x64')}.\n\n${releaseSigningMode() === 'unsigned' ? 'These builds have no trusted publisher signature. macOS Gatekeeper or Windows SmartScreen may require manual approval. See the repository README for installation instructions.\n\n' : ''}In-app updates: signed updater artifacts and latest.json are included. The updater follows stable releases only; prereleases require manual installation. Updater signatures do not replace OS publisher signing.\n\nVerify downloads with SHA256SUMS.txt.\nSource commit: ${commit}\n`,
-      );
       run('gh', [
         'release',
         'create',
         tag,
         ...files,
-        notes,
         '--draft',
         '--verify-tag',
         '--title',
@@ -369,7 +455,9 @@ async function main() {
     if (!release || release.draft) run('gh', ['release', 'edit', tag, '--draft=false', ...repo]);
     console.log(`Published both verified installers for ${tag} (${commit}).`);
   } else {
-    throw new Error('Usage: node scripts/release.mjs resolve|prepare PLATFORM|collect PLATFORM|publish');
+    throw new Error(
+      'Usage: node scripts/release.mjs check-changelog|resolve|prepare PLATFORM|collect PLATFORM|publish',
+    );
   }
 }
 

@@ -40,6 +40,27 @@ macOS 更新附件是 `.app.tar.gz`（DMG 继续用于首次安装）；Windows 
 
 ## 发布和重试
 
+### 每版双语 changelog
+
+根目录 [`CHANGELOG.md`](../CHANGELOG.md)是版本说明的唯一内容来源。每次发版先在同一提交中新增 `## [版本号] - YYYY-MM-DD` 条目，版本号不带 `v`，支持预发布后缀；日期使用该次计划发布的日期。保留 `## [Unreleased]` 供日常积累，不能拿未发布内容替代指定版本。
+
+条目必须依次提供 `### 简体中文` 和 `### English`，每种语言至少有一条具体变更。按适用情况记录 Added / Changed / Deprecated / Removed / Fixed / Security；另外说明升级与兼容性、已知问题或限制。涉及破坏性变化、数据库迁移、数据备份与回退、平台支持变更时必须明确写出；没有时如实写明。不要粘贴原始 Git 日志，不把待办、推测或未验证能力当作已实现。历史版本根据对应 tag 和 Release 记录补记，不移动旧 tag，也不伪造历史验证结果。
+
+本地创建 tag 前检查：
+
+```sh
+RELEASE_TAG=v0.1.2 node scripts/release.mjs check-changelog
+node --test scripts/tests/release.test.mjs scripts/tests/media-tools-build.test.mjs
+```
+
+`resolve` 在启动两个平台构建前读取 **tag 对应提交** 的 changelog，拒绝缺失或重复版本、错误日期、缺失/空白语言段以及 TODO / TBD 等占位内容。发布阶段再次验证；只发布精确版本的内容，不包含 `Unreleased` 或其他版本。
+
+发布脚本将条目与本次实际签名模式、正式/预发布渠道、平台要求、升级与备份说明、SHA-256 校验步骤及源码提交组成中英双语 `RELEASE-NOTES.md`，以 `--notes-file` 写入 GitHub Release 正文，同时写入应用更新清单的 `notes`。附件另含 tag 中的完整 `CHANGELOG.md`；两份 Markdown 都纳入 `SHA256SUMS.txt`。不要在网页上另写一份与已提交内容不同的正文。
+
+可变 Release 重试会更新正文与说明附件；不可变 Release 仍拒绝覆盖，修正内容或构建须发布新版本。两个平台和校验全部成功前只保留草稿；构建失败不宣称 Release 成功，也不将旧附件当作新版本。Release 发布成功后须确认说明、附件、下载链接及官网版本入口均对应本次 tag。
+
+### 创建 tag
+
 ```sh
 git tag v0.1.0-rc.2
 git push origin v0.1.0-rc.2
@@ -61,6 +82,7 @@ latest.json
 macos-arm64.json
 windows-x64.json
 SHA256SUMS.txt
+CHANGELOG.md
 RELEASE-NOTES.md
 ```
 

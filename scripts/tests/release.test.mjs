@@ -17,10 +17,50 @@ import {
   synchronizeVersion,
   verifyReleaseArtifacts,
   updateAssetName,
+  releaseChangelog,
+  releaseNotes,
 } from '../release.mjs';
 
 const commit = 'a'.repeat(40);
 const tag = 'v1.2.3-beta.1';
+const changelog = `# Changelog
+
+## [Unreleased]
+
+## [1.2.3-beta.1] - 2026-12-01
+
+### 简体中文
+
+#### 变更
+
+- 保留 Live Photos，移除视频快捷分类。
+
+#### 升级与已知限制
+
+- 预发布需手动安装；沿用资料库。
+
+### English
+
+#### Changes
+
+- Keep Live Photos and remove the Video quick tab.
+
+#### Upgrades and known limitations
+
+- Install prereleases manually; the catalog is preserved.
+
+## [1.2.2] - 2026-11-27
+
+### 简体中文
+
+- 上个版本。
+
+### English
+
+- Previous release.
+
+[Unreleased]: https://example.com/compare
+`;
 const keys = generateKeyPairSync('ed25519');
 const id = Buffer.alloc(8, 42);
 const rawPublic = keys.publicKey.export({ format: 'der', type: 'spki' }).subarray(-32);
@@ -67,8 +107,56 @@ function installers(directory) {
     write(directory, `${updatePath}.sig`, signature(bytes));
     collectArtifact(directory, tag, commit, platform, publicKey);
   }
+  write(directory, 'release-dist/CHANGELOG.md', changelog);
+  write(directory, 'release-dist/RELEASE-NOTES.md', releaseNotes(changelog, tag, commit));
   return path.join(directory, 'release-dist');
 }
+
+test('selects only the tagged bilingual changelog, including prereleases and CRLF input', () => {
+  const selected = releaseChangelog(changelog.replaceAll('\n', '\r\n'), tag);
+  assert.match(selected, /^## 1\.2\.3-beta\.1 - 2026-12-01/);
+  assert.match(selected, /### 简体中文/);
+  assert.match(selected, /### English/);
+  assert.match(selected, /Live Photos/);
+  assert.doesNotMatch(selected, /Unreleased|Previous release|example\.com/);
+  assert.doesNotMatch(releaseChangelog(changelog, 'v1.2.2'), /example\.com/);
+});
+
+test('rejects missing, duplicate, undated, invalid-date or incomplete translated changelogs', () => {
+  for (const input of [
+    '',
+    `${changelog}\n## [1.2.3-beta.1] - 2026-12-01\n`,
+    changelog.replace(' - 2026-12-01', ''),
+    changelog.replace('2026-12-01', '2026-02-30'),
+    changelog.replace('2026-12-01', '2026-13-01'),
+    changelog.replace('### 简体中文', '### Chinese'),
+    changelog.replace('### English', '### Other'),
+    changelog.replace(
+      '#### Changes\n\n- Keep Live Photos and remove the Video quick tab.\n\n#### Upgrades and known limitations\n\n- Install prereleases manually; the catalog is preserved.',
+      '',
+    ),
+    changelog.replace('Keep Live Photos', 'TODO'),
+  ])
+    assert.throws(() => releaseChangelog(input, tag), /CHANGELOG|changelog/);
+});
+
+test('renders bilingual stable/prerelease notes and distinguishes updater signing from OS signing', () => {
+  const preview = releaseNotes(changelog, tag, commit, 'unsigned');
+  assert.match(preview, /预发布体验版/);
+  assert.match(preview, /Prerelease for testing/);
+  assert.match(preview, /ad-hoc/);
+  assert.match(preview, /No Authenticode publisher signature/);
+  assert.match(preview, /Updater signing does not replace OS publisher signing/);
+  assert.match(preview, /SHA256SUMS\.txt/);
+  assert.match(preview, new RegExp(`/commit/${commit}`));
+  assert.match(preview, /catalog is preserved/);
+  const stable = releaseNotes(changelog.replaceAll('1.2.3-beta.1', '1.2.3'), 'v1.2.3', commit, 'signed');
+  assert.match(stable, /Stable release/);
+  assert.match(stable, /Developer ID signed, notarized and stapled/);
+  assert.match(stable, /Authenticode signed and timestamped/);
+  assert.doesNotMatch(stable, /Ad-hoc integrity signing only|Prerelease for testing/);
+  assert.throws(() => releaseNotes(changelog, tag, 'invalid'), /commit SHA/);
+});
 
 test('accepts supported release versions and rejects ambiguous or executable tag inputs', () => {
   for (const value of ['v0.1.0', tag, 'v2.0.0-rc.0', 'v65535.0.0']) {
@@ -160,13 +248,35 @@ test('unsigned mode requires no external signing identity and labels each platfo
 test('requires both platform artifacts from the same tag/commit and checks file contents', (t) => {
   const directory = fixture(t);
   const output = installers(directory);
-  assert.equal(verifyReleaseArtifacts(output, tag, commit, publicKey).length, 9);
+  assert.equal(verifyReleaseArtifacts(output, tag, commit, publicKey).length, 11);
   const sums = readFileSync(path.join(output, 'SHA256SUMS.txt'), 'utf8');
-  assert.equal(sums.trim().split('\n').length, 8);
+  assert.equal(sums.trim().split('\n').length, 10);
   assert.ok(sums.includes(assetName(tag, 'macos-arm64')));
+  for (const name of ['CHANGELOG.md', 'RELEASE-NOTES.md'])
+    assert.ok(
+      sums.includes(
+        `${createHash('sha256')
+          .update(readFileSync(path.join(output, name)))
+          .digest('hex')}  ${name}`,
+      ),
+    );
   assert.throws(() => verifyReleaseArtifacts(output, tag, 'b'.repeat(40), publicKey), /provenance/);
   writeFileSync(path.join(output, assetName(tag, 'windows-x64')), 'tampered installer');
   assert.throws(() => verifyReleaseArtifacts(output, tag, commit, publicKey), /provenance/);
+});
+
+test('refuses publication when changelog or release notes are missing, stale or tampered', (t) => {
+  const output = installers(fixture(t));
+  const notes = path.join(output, 'RELEASE-NOTES.md');
+  writeFileSync(notes, 'unrelated release body');
+  assert.throws(() => verifyReleaseArtifacts(output, tag, commit, publicKey), /does not match/);
+  rmSync(notes);
+  assert.throws(() => verifyReleaseArtifacts(output, tag, commit, publicKey), /ENOENT/);
+  writeFileSync(notes, releaseNotes(changelog, tag, commit));
+  writeFileSync(path.join(output, 'CHANGELOG.md'), changelog.replaceAll('1.2.3-beta.1', '1.2.4'));
+  assert.throws(() => verifyReleaseArtifacts(output, tag, commit, publicKey), /Expected one/);
+  rmSync(path.join(output, 'CHANGELOG.md'));
+  assert.throws(() => verifyReleaseArtifacts(output, tag, commit, publicKey), /ENOENT/);
 });
 
 test('rejects a missing platform, mixed receipt target, ambiguous or empty installers', (t) => {
@@ -194,6 +304,7 @@ test('manifest includes both official targets and rejects tampered or missing up
   verifyReleaseArtifacts(output, tag, commit, publicKey);
   const manifest = JSON.parse(readFileSync(path.join(output, 'latest.json'), 'utf8'));
   assert.equal(manifest.version, releaseVersion(tag));
+  assert.equal(manifest.notes, readFileSync(path.join(output, 'RELEASE-NOTES.md'), 'utf8'));
   assert.deepEqual(Object.keys(manifest.platforms), ['darwin-aarch64', 'windows-x86_64']);
   for (const [target, entry] of Object.entries(manifest.platforms)) {
     const platform = target === 'darwin-aarch64' ? 'macos-arm64' : 'windows-x64';

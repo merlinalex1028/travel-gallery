@@ -43,7 +43,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
-      - name: Resolve release source commit and validate tag
+      - name: Resolve release source and validate tag and bilingual changelog
         id: release
         run: node scripts/release.mjs resolve
         env:

@@ -78,6 +78,10 @@ Stable and prerelease builds are identified by the download entry. Read [Install
 | **In-app updates**            | Choose automatic or manual stable-release checks in Settings; download, verify, install and restart after confirmation |
 | **Light and dark**            | A shared blue, lavender and pink palette with a dark theme                                                             |
 
+### Release history
+
+The [bilingual changelog](CHANGELOG.md) records changes, upgrade compatibility and known limitations by version. Starting with v0.1.2, each GitHub Release displays the version's Chinese and English notes and includes `CHANGELOG.md`, a `RELEASE-NOTES.md` matching the body, and `SHA256SUMS.txt`. The body also lists platform requirements, signing status, update channels and verification steps. In-app updates show the same notes.
+
 ### Checking and installing updates
 
 Open **Settings → App updates → Check for updates**. When a newer version is available, choose **Download update** to see progress. After signature verification, choose **Install and restart** and confirm. The local catalog, organization records and originals are preserved. Save edits and finish or cancel every background task, including paused ones, first. Retry installation failures or download a new installer to install manually.

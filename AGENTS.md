@@ -112,6 +112,7 @@
 - 覆盖安装沿用正式资料库，不做隐式重置。当前正式 App 保留在标准 bundle 路径。
 - `artifacts/` 仅长期保留当前 `build-info.json` 指定的一个交付 ZIP、`build-info.json` 和 `SHA256SUMS.txt`，不保留历次交付副本。
 - 发布流程、平台要求和签名配置按 `docs/RELEASING.md` 执行；媒体工具与许可按 `docs/MEDIA-TOOLS.md` 及现有校验入口核对。
+- 每次发版须先在 `CHANGELOG.md` 提交对应版本、日期及完整中英双语说明，覆盖实际变更、升级兼容性和已知限制；GitHub Release 正文、`RELEASE-NOTES.md` 和应用更新提示共用该版本说明。创建 tag 前执行 `RELEASE_TAG=v版本号 node scripts/release.mjs check-changelog`；不得跳过缺失或不完整条目的发布检查。
 - 签名、公证、校验值和构建证明分别按实际结果说明，不将 ad-hoc 签名或校验值描述为系统信任签名；签名失败不得隐式降级后宣称签名成功。
 - 只有工作流成功、预期附件可用且必要校验完成后，才能宣称发布成功；构建成功不等于 Release 或官网已经发布。
 
