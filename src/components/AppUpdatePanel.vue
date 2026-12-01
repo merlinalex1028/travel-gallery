@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { locale, tr } from '../i18n';
 
-import { onMounted, shallowRef } from 'vue';
+import { onMounted, shallowRef, watch } from 'vue';
 import { ElMessageBox } from 'element-plus';
 import { useUpdates } from '../stores/updates';
 import { useApp } from '../stores/app';
@@ -9,13 +9,21 @@ import { useLibrary } from '../stores/library';
 import { errorMessage } from '../services/api';
 import { bytes } from '../services/format';
 import Icon from './Icon.vue';
+import ReleaseNotesDialog from './ReleaseNotesDialog.vue';
 const updates = useUpdates(),
   app = useApp(),
   lib = useLibrary();
 const saving = shallowRef(false),
   confirming = shallowRef(false),
+  notesOpen = shallowRef(false),
   localError = shallowRef('');
 onMounted(() => updates.init());
+watch(
+  () => updates.candidate?.version,
+  () => {
+    notesOpen.value = false;
+  },
+);
 async function setAutomatic(value: boolean) {
   const previous = app.settings.autoCheckUpdates;
   saving.value = true;
@@ -109,19 +117,32 @@ async function install() {
           <span class="eyebrow">NEW VERSION</span>
           <h4>{{ tr('旅图 v') }}{{ updates.candidate.version }}</h4>
         </div>
-        <button v-if="updates.phase === 'available'" class="btn primary small-btn" @click="updates.download">
-          <Icon name="download" :size="15" />{{ tr('下载更新') }}
-        </button>
-        <button
-          v-if="updates.phase === 'ready'"
-          class="btn primary small-btn"
-          :disabled="confirming || !!app.running.length || !!lib.pending"
-          @click="install"
-        >
-          {{ tr('安装并重启') }}
-        </button>
+        <div class="update-actions">
+          <button
+            v-if="updates.phase === 'available'"
+            class="btn primary small-btn"
+            @click="updates.download"
+          >
+            <Icon name="download" :size="15" />{{ tr('下载更新') }}
+          </button>
+          <button
+            v-if="updates.phase === 'ready'"
+            class="btn primary small-btn"
+            :disabled="confirming || !!app.running.length || !!lib.pending"
+            @click="install"
+          >
+            {{ tr('安装并重启') }}
+          </button>
+          <button
+            v-if="updates.candidate.notes?.trim()"
+            class="btn small-btn"
+            aria-haspopup="dialog"
+            @click="notesOpen = true"
+          >
+            <Icon name="info" :size="15" />{{ tr('查看更新说明') }}
+          </button>
+        </div>
       </div>
-      <p v-if="updates.candidate.notes" class="update-notes">{{ updates.candidate.notes }}</p>
       <div v-if="updates.phase === 'downloading'" role="status">
         <progress :value="updates.progress ?? undefined" max="100" :aria-label="tr('更新下载进度')" />
         <p>
@@ -149,6 +170,12 @@ async function install() {
       }}
     </p>
   </div>
+  <ReleaseNotesDialog
+    v-if="updates.candidate?.notes?.trim()"
+    v-model="notesOpen"
+    :version="updates.candidate.version"
+    :notes="updates.candidate.notes"
+  />
 </template>
 <style scoped>
 .update-release {
@@ -162,11 +189,11 @@ async function install() {
   margin: 4px 0 0;
   font-size: 18px;
 }
-.update-notes {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  max-height: 180px;
-  overflow-y: auto;
+.update-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
 }
 .update-release progress {
   width: 100%;

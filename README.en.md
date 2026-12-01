@@ -84,7 +84,7 @@ The [bilingual changelog](CHANGELOG.md) records new app features, experience cha
 
 ### Checking and installing updates
 
-Open **Settings → App updates → Check for updates**. When a newer version is available, choose **Download update** to see progress. After signature verification, choose **Install and restart** and confirm. The local catalog, organization records and originals are preserved. Save edits and finish or cancel every background task, including paused ones, first. Retry installation failures or download a new installer to install manually.
+Open **Settings → App updates → Check for updates**. When a newer version is available, choose **View release notes** to read formatted Markdown headings, lists, emphasis and code in a separate dialog. Close it to return to Settings; the full notes do not expand inline. Choose **Download update** to see progress. After signature verification, choose **Install and restart** and confirm. The local catalog, organization records and originals are preserved. Save edits and finish or cancel every background task, including paused ones, first. Retry installation failures or download a new installer to install manually.
 
 **Automatic update checks are off by default**, and the switch saves immediately. Enabling it checks at startup and every 4 hours, only notifying you. Downloads, installation and restarts require your action. Requests connect to GitHub and its asset services without sending photos, file paths or catalog contents. Offline use does not affect core browsing and organization. Downloads remain in the current process only; quitting requires downloading again.
 

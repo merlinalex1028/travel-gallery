@@ -1,5 +1,7 @@
 {
   "应用更新": "App updates",
+  "查看更新说明": "View release notes",
+  "更新说明 · v{0}": "Release notes · v{0}",
   "自动检查更新": "Check for updates automatically",
   "默认关闭。开启后在启动时及每 4 小时检查正式版；发现更新后由你决定下载和安装。": "Off by default. When enabled, checks for stable releases at startup and every 4 hours. You decide whether to download and install.",
   "当前版本 v": "Current version v",

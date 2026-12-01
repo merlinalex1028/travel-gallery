@@ -204,13 +204,25 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 END BUNDLED OFFLINE UI FONT
 
+npm:@asamuzakjp/css-color@5.1.11 | MIT | d1d289fa0bc1bd01
+npm:@asamuzakjp/dom-selector@7.1.1 | MIT | dfdcec4b87236077
+npm:@asamuzakjp/generational-cache@1.0.1 | MIT | c41c98a2eedc085d
+npm:@asamuzakjp/nwsapi@2.3.9 | MIT | 12b0f7c1c1573f7b
 npm:@babel/helper-string-parser@7.29.7 | MIT | 8f08c824b2bb54ed
 npm:@babel/helper-validator-identifier@7.29.7 | MIT | 8f08c824b2bb54ed
 npm:@babel/parser@7.29.9 | MIT | 5937a76954e9322b
 npm:@babel/types@7.29.8 | MIT | 8f08c824b2bb54ed
+npm:@bramus/specificity@2.4.5 | MIT | 8301ea332a066909
+npm:@csstools/color-helpers@6.1.3 | MIT-0 | bfcd4c64ffbf7cef
+npm:@csstools/css-calc@3.4.4 | MIT | e74bb0fbc94c7fb0
+npm:@csstools/css-color-parser@4.2.8 | MIT | e74bb0fbc94c7fb0
+npm:@csstools/css-parser-algorithms@4.0.3 | MIT | e74bb0fbc94c7fb0
+npm:@csstools/css-syntax-patches-for-csstree@1.1.17 | MIT-0 | bfcd4c64ffbf7cef
+npm:@csstools/css-tokenizer@4.0.3 | MIT | e74bb0fbc94c7fb0
 npm:@ctrl/tinycolor@4.2.1 | MIT | eed2808fbe00db84
 npm:@element-plus/icons-vue@2.3.2 | MIT | 88c352161e918565
 npm:@esbuild/darwin-arm64@0.28.2 | MIT | f2b90afb27a6bc02
+npm:@exodus/bytes@1.16.0 | MIT | bae0ff6b3f0ec4e0
 npm:@floating-ui/core@1.8.0 | MIT | 6c1117dc530c1ffc
 npm:@floating-ui/dom@1.8.0 | MIT | 6c1117dc530c1ffc
 npm:@floating-ui/utils@0.2.12 | MIT | 6c1117dc530c1ffc
@@ -242,6 +254,7 @@ npm:@types/geojson@7946.0.16 | MIT | ff82c90f84945c60
 npm:@types/lodash@4.17.26 | MIT | ff82c90f84945c60
 npm:@types/lodash-es@4.17.12 | MIT | ff82c90f84945c60
 npm:@types/node@22.20.5 | MIT | ff82c90f84945c60
+npm:@types/trusted-types@2.0.7 | MIT | ff82c90f84945c60
 npm:@types/web-bluetooth@0.0.21 | MIT | ff82c90f84945c60
 npm:@types/whatwg-mimetype@3.0.2 | MIT | ff82c90f84945c60
 npm:@types/ws@8.18.2 | MIT | ff82c90f84945c60
@@ -298,6 +311,7 @@ cargo:base64@0.13.1 | MIT/Apache-2.0 | 954f335b8baf5e1a, 6a8da4c78c729176
 cargo:base64@0.21.7 | MIT OR Apache-2.0 | 954f335b8baf5e1a, 6a8da4c78c729176
 cargo:base64@0.22.1 | MIT OR Apache-2.0 | 954f335b8baf5e1a, 6a8da4c78c729176
 cargo:base64@0.23.1 | MIT OR Apache-2.0 | 954f335b8baf5e1a, 2ff8d973431258f8
+npm:bidi-js@1.1.0 | MIT | 52bdba9bf5fac525
 npm:birpc@2.9.0 | MIT | 665f7d320f283fea
 cargo:bit-set@0.11.1 | Apache-2.0 OR MIT | 7e1b38c60796dd99, 4c4e6eed8b86b56f
 cargo:bit-set@0.8.0 | Apache-2.0 OR MIT | 7e1b38c60796dd99, 4c4e6eed8b86b56f
@@ -364,6 +378,7 @@ cargo:crossbeam-epoch@0.9.21 | MIT OR Apache-2.0 | 954f335b8baf5e1a, 5a7d13c6710
 cargo:crossbeam-utils@0.8.23 | MIT OR Apache-2.0 | 954f335b8baf5e1a, 5a7d13c6710cdec2
 cargo:crunchy@0.2.4 | MIT | e35e8f8a37b546c0
 cargo:crypto-common@0.1.7 | MIT OR Apache-2.0 | e8541ea93f027a6c, 692b1604961dd580
+npm:css-tree@3.2.1 | MIT | 2a9c6ba313153eb3
 cargo:cssparser@0.37.0 | MPL-2.0 | c76f740d1521b9be
 cargo:cssparser-macros@0.7.1 | MPL-2.0 | c76f740d1521b9be
 npm:csstype@3.2.3 | MIT | 6a972b33787e1430
@@ -375,9 +390,11 @@ cargo:darling_core@0.24.1 | MIT | cc8f3c8ab396de7f
 cargo:darling_macro@0.20.11 | MIT | cc8f3c8ab396de7f
 cargo:darling_macro@0.24.1 | MIT | cc8f3c8ab396de7f
 cargo:dary_heap@0.3.9 | MIT OR Apache-2.0 | 85ad950cce8752f7, 30fefc3a7d6a0041
+npm:data-urls@7.0.0 | MIT | 745f4ee4c28f6ddd
 npm:dayjs@1.11.23 | MIT | 16e34a46fa584c2c
 cargo:dbus@0.9.12 | Apache-2.0/MIT | 8d2ca3a111ce03ed, de3911c2d98c8bd2
 npm:debug@4.4.3 | MIT | d9e5aa2747f30eae
+npm:decimal.js@10.6.0 | MIT | fa4b628d145370cc
 npm:deep-eql@5.0.2 | MIT | dd785a967508b662
 cargo:defmt@1.2.0 | MIT OR Apache-2.0 | 7e1b38c60796dd99, 2710a622a896bba6
 cargo:defmt-macros@1.2.0 | MIT OR Apache-2.0 | 7e1b38c60796dd99, 2710a622a896bba6
@@ -398,6 +415,7 @@ cargo:displaydoc@0.2.7 | MIT OR Apache-2.0 | 954f335b8baf5e1a, 30fefc3a7d6a0041
 cargo:dlopen2@0.8.2 | MIT | 26633be0c19e2e61
 cargo:dlopen2_derive@0.4.3 | MIT | 26633be0c19e2e61
 cargo:dom_query@0.28.0 | MIT | 7554701d1e74fc43
+npm:dompurify@3.5.0 | (MPL-2.0 OR Apache-2.0) | 283ea6cc2997a1a7, c76f740d1521b9be
 cargo:downcast-rs@2.0.2 | MIT OR Apache-2.0 | 7e1b38c60796dd99, 32979a7dea178015
 cargo:dpi@0.1.2 | Apache-2.0 AND MIT | 6dc0e068dcf3a5bc, e07664cb9e316442
 cargo:dtoa@1.0.11 | MIT OR Apache-2.0 | 85ad950cce8752f7, 30fefc3a7d6a0041
@@ -414,6 +432,7 @@ npm:element-plus@2.14.7 | MIT | bdc200a660d96f9b
 cargo:embed_plist@1.2.2 | MIT OR Apache-2.0 | 283ea6cc2997a1a7, a29c4d8a8e7cebc9
 cargo:embed-resource@3.0.12 | MIT | c4be15bd543af192
 npm:entities@7.0.1 | BSD-2-Clause | 0e57eeaccc07eade
+npm:entities@9.0.0 | BSD-2-Clause | 0e57eeaccc07eade
 cargo:enum-as-inner@0.6.1 | MIT/Apache-2.0 | 6dc0e068dcf3a5bc, 5aa1a733b86e20ed, 423e9b6fd380c8e5
 cargo:equivalent@1.0.3 | Apache-2.0 OR MIT | 954f335b8baf5e1a, 4428cd87371acbd4
 cargo:erased-serde@0.4.10 | MIT OR Apache-2.0 | 85ad950cce8752f7, 30fefc3a7d6a0041
@@ -502,6 +521,7 @@ cargo:heck@0.5.0 | MIT OR Apache-2.0 | 954f335b8baf5e1a, 033a9383ff21d1e4
 cargo:hermit-abi@0.5.3 | MIT OR Apache-2.0 | 954f335b8baf5e1a, 30fefc3a7d6a0041
 cargo:hex@0.4.3 | MIT OR Apache-2.0 | 6dc0e068dcf3a5bc, 9dde4a6ad4966063
 npm:hookable@5.5.3 | MIT | 386bbb22f7eb04a0
+npm:html-encoding-sniffer@6.0.0 | MIT | 745f4ee4c28f6ddd
 cargo:html5ever@0.39.0 | MIT OR Apache-2.0 | 954f335b8baf5e1a, 35af0fd883383c93
 cargo:http@1.5.0 | MIT OR Apache-2.0 | 881c9fe2d29b216a, f47894ff9c86dc7e
 cargo:http-body@1.1.0 | MIT | 57f841bc9767b5b8
@@ -536,6 +556,7 @@ cargo:io-extras@0.18.4 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | 0
 cargo:io-lifetimes@2.0.4 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | ced9d1e3612fb118, 954f335b8baf5e1a, 2f213ec6b1355dc8, 30fefc3a7d6a0041
 cargo:ipnet@2.12.2 | MIT OR Apache-2.0 | 9d8e882729a53481, c935506fff2ef821
 cargo:is-docker@0.2.0 | MIT | d9da1a97dd07b64f
+npm:is-potential-custom-element-name@1.0.1 | MIT | e7f14c40a4fc6bcd
 cargo:is-wsl@0.4.0 | MIT | d9da1a97dd07b64f
 cargo:itertools@0.14.0 | MIT OR Apache-2.0 | 954f335b8baf5e1a, fdd1c2117bcf8157
 cargo:itertools@0.15.0 | MIT OR Apache-2.0 | 954f335b8baf5e1a, fdd1c2117bcf8157
@@ -557,6 +578,7 @@ npm:js-beautify@2.0.3 | MIT | e411291c73e285f1
 npm:js-cookie@3.0.8 | MIT | c44e6a5c3e88cfd2
 cargo:js-sys@0.3.106 | MIT OR Apache-2.0 | 954f335b8baf5e1a, 84e1bbfebd74e419
 npm:js-tokens@9.0.1 | MIT | 022f58db84100037
+npm:jsdom@29.1.1 | MIT | c96049464aa938ef
 cargo:json-patch@4.2.0 | MIT/Apache-2.0 | 6dc0e068dcf3a5bc, 19328c46c44f54ce
 npm:json-stringify-pretty-compact@4.0.0 | MIT | da243a2e2711adfe
 cargo:jsonptr@0.7.1 | MIT OR Apache-2.0 | 5f89ce4ac63b1c60, 055a1711063672c8
@@ -589,9 +611,11 @@ cargo:macro_rules_attribute-proc_macro@0.2.3 | Apache-2.0 OR MIT OR Zlib | 7e8d5
 npm:magic-string@0.30.21 | MIT | cda0745d0629e426
 npm:maplibre-gl@5.24.0 | BSD-3-Clause | 0e1659ba540e6ef4
 cargo:maplit@1.0.2 | MIT/Apache-2.0 | 954f335b8baf5e1a, fdd1c2117bcf8157
+npm:marked@18.4.0 | MIT | dd923de9769808b2
 cargo:markup5ever@0.39.0 | MIT OR Apache-2.0 | 954f335b8baf5e1a, 35af0fd883383c93
 cargo:matrixmultiply@0.3.11 | MIT/Apache-2.0 | 954f335b8baf5e1a, ba688422eec320f9
 cargo:maybe-owned@0.3.4 | MIT OR Apache-2.0 | 16233b557b61fe0b, ace289579c42b749
+npm:mdn-data@2.27.1 | CC0-1.0 | 5537d4d10b76b81b
 cargo:memchr@2.8.3 | Unlicense OR MIT | 65314a6c96683f76, 154c1af2b38e25e5
 cargo:memmap2@0.9.11 | MIT OR Apache-2.0 | b733dbc79d3d6009, c18ee669bac9b829
 cargo:memo-map@0.3.4 | Apache-2.0 | 954f335b8baf5e1a
@@ -667,6 +691,7 @@ cargo:pango@0.18.3 | MIT | 410f62c80f1b6d1c, 21a2121221d2a35d
 cargo:pango-sys@0.18.0 | MIT | 21a2121221d2a35d
 cargo:parking_lot@0.12.5 | MIT OR Apache-2.0 | 954f335b8baf5e1a, 8d1f81ea4e87111d
 cargo:parking_lot_core@0.9.12 | MIT OR Apache-2.0 | 954f335b8baf5e1a, 8d1f81ea4e87111d
+npm:parse5@8.1.1 | MIT | 2c01a01133de3c6d
 cargo:paste@1.0.15 | MIT OR Apache-2.0 | 85ad950cce8752f7, 30fefc3a7d6a0041
 cargo:pastey@0.2.3 | MIT OR Apache-2.0 | 85ad950cce8752f7, 30fefc3a7d6a0041
 npm:path-browserify@1.0.1 | MIT | 869fa90d87e49610
@@ -710,6 +735,7 @@ npm:proto-list@1.2.4 | ISC | 0ae52fe329ccfd23
 npm:protocol-buffers-schema@3.6.1 | MIT | 3fe8d55a98dbf260
 cargo:pulp@0.22.3 | MIT | 5c04b92aec59ceb5
 cargo:pulp-wasm-simd-flag@0.1.1 | MIT | 5c04b92aec59ceb5
+npm:punycode@2.3.1 | MIT | e7f14c40a4fc6bcd
 cargo:pxfm@0.1.30 | BSD-3-Clause OR Apache-2.0 | 836a9c1227c64469, 2aa92cada6431e75
 cargo:quick-error@2.0.1 | MIT/Apache-2.0 | 6dc0e068dcf3a5bc, cf798811e9a07bf3
 cargo:quick-xml@0.42.0 | MIT | 12bfa73c9eacbe1e
@@ -736,6 +762,7 @@ cargo:ref-cast-impl@1.0.27 | MIT OR Apache-2.0 | 85ad950cce8752f7, 30fefc3a7d6a0
 cargo:regex@1.13.1 | MIT OR Apache-2.0 | 954f335b8baf5e1a, 14435fbcd271e278
 cargo:regex-automata@0.4.18 | MIT OR Apache-2.0 | 954f335b8baf5e1a, 14435fbcd271e278
 cargo:regex-syntax@0.8.11 | MIT OR Apache-2.0 | 954f335b8baf5e1a, 14435fbcd271e278
+npm:require-from-string@2.0.2 | MIT | 937e8ea6d28e259c
 cargo:reqwest@0.13.5 | MIT OR Apache-2.0 | 5c3866f31ed28362, bde59a7e336fcb58
 npm:resolve-protobuf-schema@2.1.0 | MIT | 3fe8d55a98dbf260
 cargo:rfd@0.16.0 | MIT | 1a6dd9555214dc74
@@ -758,6 +785,7 @@ cargo:rustversion@1.0.23 | MIT OR Apache-2.0 | 85ad950cce8752f7, 30fefc3a7d6a004
 cargo:ryu@1.0.23 | Apache-2.0 OR BSL-1.0 | 85ad950cce8752f7, 8d8291caf1cee26d
 cargo:safetensors@0.8.0 | Apache-2.0 | 283ea6cc2997a1a7
 cargo:same-file@1.0.6 | Unlicense/MIT | 65314a6c96683f76, 739620ea44ad8f99
+npm:saxes@6.0.0 | ISC | 29f03bc214f25a56
 cargo:schannel@0.1.30 | MIT | 1ecbb241444ad7fe
 cargo:schemars@0.8.22 | MIT | 1ddb39b2b497012f
 cargo:schemars@0.9.0 | MIT | 1ddb39b2b497012f
@@ -815,6 +843,7 @@ cargo:strsim@0.11.1 | MIT | 8fd8980cab8977a5
 cargo:subtle@2.6.1 | BSD-3-Clause | 24fa06d8eae3c3ba
 npm:superjson@2.2.6 | MIT | a6369815f9f06d43
 cargo:swift-rs@1.0.9 | MIT OR Apache-2.0 | e88bc3fa7f782130, 7593ea50d2d4010b
+npm:symbol-tree@3.2.4 | MIT | 9b9cc83d4d227e40
 cargo:syn@1.0.109 | MIT OR Apache-2.0 | 954f335b8baf5e1a, 30fefc3a7d6a0041
 cargo:syn@2.0.119 | MIT OR Apache-2.0 | 85ad950cce8752f7, 30fefc3a7d6a0041
 cargo:syn@3.0.9 | MIT OR Apache-2.0 | 85ad950cce8752f7, 30fefc3a7d6a0041
@@ -859,6 +888,8 @@ npm:tinyrainbow@2.0.0 | MIT | 551dde9639240832
 npm:tinyspy@4.0.6 | MIT | 551dde9639240832
 cargo:tinystr@0.8.4 | Unicode-3.0 | cde87abe221f413f
 cargo:tinyvec@1.13.3 | Zlib OR Apache-2.0 OR MIT | 283ea6cc2997a1a7, bccaa8b6c09f94e8, 943f36fd309fb5ea
+npm:tldts@7.6.4 | MIT | 417c6c9f11c44a2e
+npm:tldts-core@7.6.4 | MIT | 417c6c9f11c44a2e
 cargo:tokenizers@0.22.2 | Apache-2.0 | 283ea6cc2997a1a7
 cargo:tokio@1.53.3 | MIT | 3e1bef82aa0dfee4
 cargo:tokio-rustls@0.26.6 | MIT OR Apache-2.0 | acddfb05f07ab004, 1b0258c48739a24e
@@ -872,10 +903,12 @@ cargo:toml_edit@0.20.2 | MIT OR Apache-2.0 | 6dc0e068dcf3a5bc, 4498464c2864825d
 cargo:toml_edit@0.25.17+spec-1.1.0 | MIT OR Apache-2.0 | 9b689eac99cd7407, 4498464c2864825d
 cargo:toml_parser@1.1.5+spec-1.1.0 | MIT OR Apache-2.0 | 9b689eac99cd7407, 4498464c2864825d
 cargo:toml_writer@1.1.3+spec-1.1.0 | MIT OR Apache-2.0 | 9b689eac99cd7407, 4498464c2864825d
+npm:tough-cookie@6.1.0 | BSD-3-Clause | 0b3ed4872179a84c
 cargo:tower@0.5.3 | MIT | da6b30502badfa05
 cargo:tower-http@0.6.11 | MIT | edd4b164997f6709
 cargo:tower-layer@0.3.3 | MIT | da6b30502badfa05
 cargo:tower-service@0.3.3 | MIT | da6b30502badfa05
+npm:tr46@6.0.0 | MIT | 85455827a2fca8d9
 cargo:tracing@0.1.44 | MIT | c1e08ee9a7288bf6
 cargo:tracing-attributes@0.1.31 | MIT | c1e08ee9a7288bf6
 cargo:tracing-core@0.1.36 | MIT | c1e08ee9a7288bf6
@@ -891,6 +924,7 @@ cargo:typed-path@0.13.0 | MIT OR Apache-2.0 | 85ad950cce8752f7, 30fefc3a7d6a0041
 cargo:typeid@1.0.3 | MIT OR Apache-2.0 | 85ad950cce8752f7, 30fefc3a7d6a0041
 cargo:typenum@1.20.1 | MIT OR Apache-2.0 | db11fec9946737df, 65dc2a869ff7fe71, 87ebb37988efc328
 npm:typescript@5.9.3 | Apache-2.0 | 17fff8940e00c256
+npm:undici@7.30.2 | MIT | fe64958bfaef10b1
 npm:undici-types@6.21.0 | MIT | fe64958bfaef10b1
 cargo:unicode_categories@0.1.1 | MIT OR Apache-2.0 | 6dc0e068dcf3a5bc, 74748a5e2be1ed7e
 cargo:unicode-ident@1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0 | 85ad950cce8752f7, 30fefc3a7d6a0041, 361d7912957842f2
@@ -914,6 +948,7 @@ npm:vue@3.5.44 | MIT | 10aeeaa8da381d0b
 npm:vue-component-type-helpers@3.3.13 | MIT | b29635dc049845ec
 npm:vue-router@4.6.4 | MIT | 921f3677fcdf38cf
 npm:vue-tsc@3.3.13 | MIT | 19efe6e5d2268839
+npm:w3c-xmlserializer@5.0.0 | MIT | 4399cbf27f44bcd4
 cargo:walkdir@2.5.0 | Unlicense/MIT | 65314a6c96683f76, 154c1af2b38e25e5
 cargo:want@0.3.2 | MIT | f7dfffe03f9faba8
 cargo:wasi@0.11.1+wasi-snapshot-preview1 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | 954f335b8baf5e1a, 2f213ec6b1355dc8, 30fefc3a7d6a0041
@@ -927,6 +962,7 @@ cargo:wasm-streams@0.5.0 | MIT OR Apache-2.0 | 85ad950cce8752f7, 30fefc3a7d6a004
 cargo:web_atoms@0.2.6 | MIT OR Apache-2.0 | 954f335b8baf5e1a, 35af0fd883383c93
 cargo:web-sys@0.3.106 | MIT OR Apache-2.0 | 954f335b8baf5e1a, 84e1bbfebd74e419
 cargo:web-time@1.1.0 | MIT OR Apache-2.0 | b7bb0c98ad20c5e4, 32ae0b6c9e4c00e6
+npm:webidl-conversions@8.0.1 | BSD-2-Clause | cc645a131c9430f0
 cargo:webkit2gtk@2.0.2 | MIT | 2b446734be0c9504
 cargo:webkit2gtk-sys@2.0.2 | MIT | 2d964b2478763057
 cargo:webpki-root-certs@1.0.12 | CDLA-Permissive-2.0 | d30183ec6610abca
@@ -935,6 +971,8 @@ cargo:webview2-com-macros@0.8.1 | MIT | 008f1b11c6d18763
 cargo:webview2-com-sys@0.39.1 | MIT | 008f1b11c6d18763
 cargo:weezl@0.1.12 | MIT OR Apache-2.0 | 954f335b8baf5e1a, 603c83c4c200b7a9
 npm:whatwg-mimetype@3.0.0 | MIT | 745f4ee4c28f6ddd
+npm:whatwg-mimetype@5.0.0 | MIT | 745f4ee4c28f6ddd
+npm:whatwg-url@16.0.1 | MIT | abf630135f66e3a3
 npm:why-is-node-running@2.3.0 | MIT | a6147f68efd39af9
 cargo:winapi@0.3.9 | MIT/Apache-2.0 | 6dc0e068dcf3a5bc, 2d01145596179ab6
 cargo:winapi-i686-pc-windows-gnu@0.4.0 | MIT/Apache-2.0 | 6dc0e068dcf3a5bc, 8cae4a4abfbe47d1
@@ -996,6 +1034,8 @@ npm:ws@8.22.0 | MIT | 7adebaeee45b60d9
 cargo:x11@2.21.0 | MIT | 30fefc3a7d6a0041
 cargo:x11-dl@2.21.0 | MIT | 30fefc3a7d6a0041
 cargo:xattr@1.6.1 | MIT OR Apache-2.0 | 954f335b8baf5e1a, 7bdd5c5e8ad0c973
+npm:xml-name-validator@5.0.0 | Apache-2.0 | 4bf96504d6e83ce5
+npm:xmlchars@2.2.0 | MIT | 700e990091f60c6a
 cargo:yoke@0.8.3 | Unicode-3.0 | cde87abe221f413f
 cargo:yoke-derive@0.8.4 | Unicode-3.0 | cde87abe221f413f
 cargo:zerocopy@0.8.63 | BSD-2-Clause OR Apache-2.0 OR MIT | 98ed0ad9db8a7295, 47248d1ec833e077, a03d4daa4f46496a
@@ -1091,6 +1131,7 @@ cargo:objc2-web-kit@0.3.2 | 07c7993a082dd284 | https://github.com/spdx/license-l
 cargo:pulp-wasm-simd-flag@0.1.1 | 5c04b92aec59ceb5 | https://github.com/sarah-quinones/pulp/blob/5eb07fd7b68edf0a5e19f71737d315f72a510295/LICENSE | SHA-256 d64f878c89bd5f1e5ada7e4aad57690b122727cf5229b7b87ea1980c188da1d9
 cargo:rustls-platform-verifier-android@0.2.0 | 283ea6cc2997a1a7 | https://github.com/rustls/rustls-platform-verifier/blob/252e25161a91af476cbea620e29d277592d27ec7/LICENSE-APACHE | SHA-256 c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
 cargo:rustls-platform-verifier-android@0.2.0 | 6205904d553962d4 | https://github.com/rustls/rustls-platform-verifier/blob/252e25161a91af476cbea620e29d277592d27ec7/LICENSE-MIT | SHA-256 1c7cf76689c837a68ed8d704994e52a0f2940c087958f860d17f3186afbdcc0c
+npm:saxes@6.0.0 | 29f03bc214f25a56 | https://github.com/lddubeau/saxes/blob/211fa0ebec9b628affc09219199639887174bfc3/LICENSE | SHA-256 0fac2374380621b22e6b50451057721a9c52935b02d16d106a9f04897f061d0e
 cargo:selectors@0.38.0 | fb72181dd02473b6 | https://github.com/spdx/license-list-data/blob/31ba1a50e5397e00a304dbadc76531740e89ee48/text/MPL-2.0.txt | SHA-256 66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172
 npm:stackback@0.0.2 | 5e01b0de7d3b6e40 | https://registry.npmjs.org/stackback/-/stackback-0.0.2.tgz | SHA-256 4d984909b27d37d2f1a379b9cda7292a6e3a133c076df166d740a17514ac6e60
 npm:stackback@0.0.2 | 07c7993a082dd284 | https://github.com/spdx/license-list-data/blob/31ba1a50e5397e00a304dbadc76531740e89ee48/text/MIT.txt | SHA-256 b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5
@@ -26907,7 +26948,6 @@ The Fraunhofer FDK AAC and OpenSSL libraries are under licenses which are
 incompatible with the GPLv2 and v3. To the best of our knowledge, they are
 compatible with the LGPL.
 
-
 ================ NOTICE ee3c852dd133c6ca ================
 Permission is hereby granted, free of charge, to any person obtaining a
 copy of this software and associated documentation files (the
@@ -28168,3 +28208,730 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+
+================ NOTICE d1d289fa0bc1bd01 ================
+MIT License
+
+Copyright (c) 2024 asamuzaK (Kazz)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================ NOTICE dfdcec4b87236077 ================
+MIT License
+
+Copyright (c) 2023 asamuzaK (Kazz)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================ NOTICE c41c98a2eedc085d ================
+MIT License
+
+Copyright (c) 2026 asamuzaK (Kazz)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================ NOTICE 12b0f7c1c1573f7b ================
+Copyright (c) 2007-2019 Diego Perini (http://www.iport.it/)
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+================ NOTICE 8301ea332a066909 ================
+Copyright (c) 2022 Bramus Van Damme - https://www.bram.us/
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished
+to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+================ NOTICE e74bb0fbc94c7fb0 ================
+The MIT License (MIT)
+
+Copyright 2022 Romain Menke, Antonio Laguna <antonio@laguna.es>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+================ NOTICE bae0ff6b3f0ec4e0 ================
+MIT License
+
+Copyright (c) 2024-2025 Exodus Movement
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================ NOTICE 52bdba9bf5fac525 ================
+Copyright (c) 2021 Jason Johnston
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+================ NOTICE 2a9c6ba313153eb3 ================
+Copyright (C) 2016-2026 by Roman Dvornov
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+================ NOTICE fa4b628d145370cc ================
+The MIT Licence.
+
+Copyright (c) 2025 Michael Mclaughlin
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+'Software'), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+================ NOTICE e7f14c40a4fc6bcd ================
+Copyright Mathias Bynens <https://mathiasbynens.be/>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+================ NOTICE c96049464aa938ef ================
+Copyright (c) 2010 Elijah Insua
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+================ NOTICE dd923de9769808b2 ================
+# License information
+
+## Contribution License Agreement
+
+If you contribute code to this project, you are implicitly allowing your code
+to be distributed under the MIT license. You are also implicitly verifying that
+all code is your original work. `</legalese>`
+
+## Marked
+
+Copyright (c) 2018+, MarkedJS (https://github.com/markedjs/)
+Copyright (c) 2011-2018, Christopher Jeffrey (https://github.com/chjj/)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+## Markdown
+
+Copyright © 2004, John Gruber
+http://daringfireball.net/
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+* Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+* Neither the name “Markdown” nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+This software is provided by the copyright holders and contributors “as is” and any express or implied warranties, including, but not limited to, the implied warranties of merchantability and fitness for a particular purpose are disclaimed. In no event shall the copyright owner or contributors be liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including, but not limited to, procurement of substitute goods or services; loss of use, data, or profits; or business interruption) however caused and on any theory of liability, whether in contract, strict liability, or tort (including negligence or otherwise) arising in any way out of the use of this software, even if advised of the possibility of such damage.
+
+================ NOTICE 2c01a01133de3c6d ================
+Copyright (c) 2013-2019 Ivan Nikulin (ifaaan@gmail.com, https://github.com/inikulin)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+================ NOTICE 937e8ea6d28e259c ================
+The MIT License (MIT)
+
+Copyright (c) Vsevolod Strukchinsky <floatdrop@gmail.com> (github.com/floatdrop)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+================ NOTICE 9b9cc83d4d227e40 ================
+The MIT License (MIT)
+
+Copyright (c) 2015 Joris van der Wel
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+================ NOTICE 417c6c9f11c44a2e ================
+Copyright (c) 2017 Thomas Parisot, 2018 Rémi Berson
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+================ NOTICE 85455827a2fca8d9 ================
+The MIT License (MIT)
+
+Copyright (c) Sebastian Mayr
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================ NOTICE 4399cbf27f44bcd4 ================
+The MIT License (MIT)
+=====================
+
+Copyright © Sebastian Mayr
+
+Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software and associated documentation
+files (the “Software”), to deal in the Software without
+restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES
+OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+================ NOTICE abf630135f66e3a3 ================
+The MIT License (MIT)
+
+Copyright (c) Sebastian Mayr
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+================ NOTICE 700e990091f60c6a ================
+Copyright Louis-Dominique Dubeau and contributors to xmlchars
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+================ NOTICE bfcd4c64ffbf7cef ================
+MIT No Attribution (MIT-0)
+
+Copyright © CSSTools Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the “Software”), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================ NOTICE 29f03bc214f25a56 ================
+The ISC License
+
+Copyright (c) Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
+IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+====
+
+The following license is the one that governed sax, from which saxes
+was forked. Isaac Schlueter is not *directly* involved with saxes so
+don't go bugging him for saxes issues.
+
+The ISC License
+
+Copyright (c) Isaac Z. Schlueter and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
+IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+====
+
+`String.fromCodePoint` by Mathias Bynens is no longer used, but it can
+still be found in old commits. It was once used according to terms of
+MIT License, as follows:
+
+    Copyright Mathias Bynens <https://mathiasbynens.be/>
+
+    Permission is hereby granted, free of charge, to any person obtaining
+    a copy of this software and associated documentation files (the
+    "Software"), to deal in the Software without restriction, including
+    without limitation the rights to use, copy, modify, merge, publish,
+    distribute, sublicense, and/or sell copies of the Software, and to
+    permit persons to whom the Software is furnished to do so, subject to
+    the following conditions:
+
+    The above copyright notice and this permission notice shall be
+    included in all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+    EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+    NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+    LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+    OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+    WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+================ NOTICE cc645a131c9430f0 ================
+# The BSD 2-Clause License
+
+Copyright (c) 2014, Domenic Denicola
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+================ NOTICE 0b3ed4872179a84c ================
+Copyright (c) 2015, Salesforce.com, Inc.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+3. Neither the name of Salesforce.com nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+================ NOTICE 5537d4d10b76b81b ================
+CC0 1.0 Universal
+
+Statement of Purpose
+
+The laws of most jurisdictions throughout the world automatically confer
+exclusive Copyright and Related Rights (defined below) upon the creator and
+subsequent owner(s) (each and all, an "owner") of an original work of
+authorship and/or a database (each, a "Work").
+
+Certain owners wish to permanently relinquish those rights to a Work for the
+purpose of contributing to a commons of creative, cultural and scientific
+works ("Commons") that the public can reliably and without fear of later
+claims of infringement build upon, modify, incorporate in other works, reuse
+and redistribute as freely as possible in any form whatsoever and for any
+purposes, including without limitation commercial purposes. These owners may
+contribute to the Commons to promote the ideal of a free culture and the
+further production of creative, cultural and scientific works, or to gain
+reputation or greater distribution for their Work in part through the use and
+efforts of others.
+
+For these and/or other purposes and motivations, and without any expectation
+of additional consideration or compensation, the person associating CC0 with a
+Work (the "Affirmer"), to the extent that he or she is an owner of Copyright
+and Related Rights in the Work, voluntarily elects to apply CC0 to the Work
+and publicly distribute the Work under its terms, with knowledge of his or her
+Copyright and Related Rights in the Work and the meaning and intended legal
+effect of CC0 on those rights.
+
+1. Copyright and Related Rights. A Work made available under CC0 may be
+protected by copyright and related or neighboring rights ("Copyright and
+Related Rights"). Copyright and Related Rights include, but are not limited
+to, the following:
+
+  i. the right to reproduce, adapt, distribute, perform, display, communicate,
+  and translate a Work;
+
+  ii. moral rights retained by the original author(s) and/or performer(s);
+
+  iii. publicity and privacy rights pertaining to a person's image or likeness
+  depicted in a Work;
+
+  iv. rights protecting against unfair competition in regards to a Work,
+  subject to the limitations in paragraph 4(a), below;
+
+  v. rights protecting the extraction, dissemination, use and reuse of data in
+  a Work;
+
+  vi. database rights (such as those arising under Directive 96/9/EC of the
+  European Parliament and of the Council of 11 March 1996 on the legal
+  protection of databases, and under any national implementation thereof,
+  including any amended or successor version of such directive); and
+
+  vii. other similar, equivalent or corresponding rights throughout the world
+  based on applicable law or treaty, and any national implementations thereof.
+
+2. Waiver. To the greatest extent permitted by, but not in contravention of,
+applicable law, Affirmer hereby overtly, fully, permanently, irrevocably and
+unconditionally waives, abandons, and surrenders all of Affirmer's Copyright
+and Related Rights and associated claims and causes of action, whether now
+known or unknown (including existing as well as future claims and causes of
+action), in the Work (i) in all territories worldwide, (ii) for the maximum
+duration provided by applicable law or treaty (including future time
+extensions), (iii) in any current or future medium and for any number of
+copies, and (iv) for any purpose whatsoever, including without limitation
+commercial, advertising or promotional purposes (the "Waiver"). Affirmer makes
+the Waiver for the benefit of each member of the public at large and to the
+detriment of Affirmer's heirs and successors, fully intending that such Waiver
+shall not be subject to revocation, rescission, cancellation, termination, or
+any other legal or equitable action to disrupt the quiet enjoyment of the Work
+by the public as contemplated by Affirmer's express Statement of Purpose.
+
+3. Public License Fallback. Should any part of the Waiver for any reason be
+judged legally invalid or ineffective under applicable law, then the Waiver
+shall be preserved to the maximum extent permitted taking into account
+Affirmer's express Statement of Purpose. In addition, to the extent the Waiver
+is so judged Affirmer hereby grants to each affected person a royalty-free,
+non transferable, non sublicensable, non exclusive, irrevocable and
+unconditional license to exercise Affirmer's Copyright and Related Rights in
+the Work (i) in all territories worldwide, (ii) for the maximum duration
+provided by applicable law or treaty (including future time extensions), (iii)
+in any current or future medium and for any number of copies, and (iv) for any
+purpose whatsoever, including without limitation commercial, advertising or
+promotional purposes (the "License"). The License shall be deemed effective as
+of the date CC0 was applied by Affirmer to the Work. Should any part of the
+License for any reason be judged legally invalid or ineffective under
+applicable law, such partial invalidity or ineffectiveness shall not
+invalidate the remainder of the License, and in such case Affirmer hereby
+affirms that he or she will not (i) exercise any of his or her remaining
+Copyright and Related Rights in the Work or (ii) assert any associated claims
+and causes of action with respect to the Work, in either case contrary to
+Affirmer's express Statement of Purpose.
+
+4. Limitations and Disclaimers.
+
+  a. No trademark or patent rights held by Affirmer are waived, abandoned,
+  surrendered, licensed or otherwise affected by this document.
+
+  b. Affirmer offers the Work as-is and makes no representations or warranties
+  of any kind concerning the Work, express, implied, statutory or otherwise,
+  including without limitation warranties of title, merchantability, fitness
+  for a particular purpose, non infringement, or the absence of latent or
+  other defects, accuracy, or the present or absence of errors, whether or not
+  discoverable, all to the greatest extent permissible under applicable law.
+
+  c. Affirmer disclaims responsibility for clearing rights of other persons
+  that may apply to the Work or any use thereof, including without limitation
+  any person's Copyright and Related Rights in the Work. Further, Affirmer
+  disclaims responsibility for obtaining any necessary consents, permissions
+  or other rights required for any use of the Work.
+
+  d. Affirmer understands and acknowledges that Creative Commons is not a
+  party to this document and has no duty or obligation with respect to this
+  CC0 or use of the Work.
+
+For more information, please see
+<http://creativecommons.org/publicdomain/zero/1.0/>

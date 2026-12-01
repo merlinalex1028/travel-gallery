@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { createPinia, setActivePinia } from 'pinia';
 import { flushPromises, mount } from '@vue/test-utils';
@@ -27,6 +28,11 @@ vi.mock('element-plus', () => ({ ElMessage: { error: vi.fn() }, ElMessageBox: { 
 const wrappers: ReturnType<typeof mount>[] = [];
 beforeEach(() => {
   vi.resetAllMocks();
+  vi.stubGlobal('matchMedia', () => ({
+    matches: false,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
   setActivePinia(createPinia());
   mocks.support.mockResolvedValue({ supported: true, version: '1.0.0' });
   mocks.check.mockResolvedValue({ version: '1.1.0', notes: '发布说明' });
@@ -38,11 +44,16 @@ beforeEach(() => {
 afterEach(() => {
   wrappers.splice(0).forEach((w) => w.unmount());
   vi.useRealTimers();
+  vi.unstubAllGlobals();
 });
 function panel() {
   const wrapper = mount(AppUpdatePanel, {
     global: {
       stubs: {
+        ElDialog: {
+          props: ['modelValue'],
+          template: '<div v-if="modelValue" role="dialog"><slot /><slot name="footer" /></div>',
+        },
         ElSwitch: {
           props: ['modelValue', 'disabled'],
           emits: ['update:modelValue'],
@@ -206,6 +217,57 @@ it('renders manual check, download and install controls, with no automatic insta
   await flushPromises();
   expect(mocks.confirm).toHaveBeenCalled();
   expect(mocks.install).toHaveBeenCalledTimes(1);
+});
+it('opens formatted release notes in a dialog without expanding them in the update card', async () => {
+  mocks.check.mockResolvedValue({
+    version: '1.1.0',
+    notes: '# New release\n\n## Fixes\n\n- **Rendered** notes with `code`.',
+  });
+  const store = useUpdates();
+  await store.check();
+  const wrapper = panel();
+  await flushPromises();
+  expect(wrapper.find('[role="dialog"]').exists()).toBe(false);
+  expect(wrapper.get('.update-release').text()).not.toContain('New release');
+  await wrapper.get('[aria-haspopup="dialog"]').trigger('click');
+  const dialog = wrapper.get('[role="dialog"]');
+  expect(dialog.get('h1').text()).toBe('New release');
+  expect(dialog.get('h2').text()).toBe('Fixes');
+  expect(dialog.get('li strong').text()).toBe('Rendered');
+  expect(dialog.get('li code').text()).toBe('code');
+  expect(wrapper.get('.update-release').find('article').exists()).toBe(false);
+  expect(mocks.download).not.toHaveBeenCalled();
+  expect(mocks.install).not.toHaveBeenCalled();
+  await dialog.get('button').trigger('click');
+  expect(wrapper.find('[role="dialog"]').exists()).toBe(false);
+  await wrapper.get('[aria-haspopup="dialog"]').trigger('click');
+  expect(wrapper.get('[role="dialog"] h1').text()).toBe('New release');
+  mocks.check.mockResolvedValue({ version: '1.2.0', notes: '# Next release' });
+  await store.check();
+  await nextTick();
+  expect(wrapper.find('[role="dialog"]').exists()).toBe(false);
+  await wrapper.get('[aria-haspopup="dialog"]').trigger('click');
+  expect(wrapper.get('[role="dialog"] h1').text()).toBe('Next release');
+});
+it.each([null, '', ' \n '])('hides the release notes entry when notes are empty: %s', async (notes) => {
+  mocks.check.mockResolvedValue({ version: '1.1.0', notes });
+  await useUpdates().check();
+  const wrapper = panel();
+  await flushPromises();
+  expect(wrapper.find('[aria-haspopup="dialog"]').exists()).toBe(false);
+  expect(wrapper.get('.update-release button').text()).toContain('下载更新');
+});
+it.each(['downloading', 'ready'] as const)('keeps release notes readable while %s', async (phase) => {
+  const store = useUpdates();
+  await store.check();
+  store.phase = phase;
+  const wrapper = panel();
+  await flushPromises();
+  await wrapper.get('[aria-haspopup="dialog"]').trigger('click');
+  expect(wrapper.get('[role="dialog"]').text()).toContain('发布说明');
+  expect(store.phase).toBe(phase);
+  expect(mocks.download).not.toHaveBeenCalled();
+  expect(mocks.install).not.toHaveBeenCalled();
 });
 it('disables installation while jobs or review saves are unfinished and respects cancel', async () => {
   await downloaded();

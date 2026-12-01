@@ -6,6 +6,18 @@ Notable app features, changes, fixes, and compatibility or known issues that aff
 
 ## [Unreleased]
 
+### 简体中文
+
+#### 修复
+
+- 应用内更新说明在独立弹窗中渲染 Markdown 标题、列表、强调和代码，不再在设置页内显示原始 Markdown 正文。
+
+### English
+
+#### Fixed
+
+- In-app release notes now render Markdown headings, lists, emphasis and code in a separate dialog instead of showing raw Markdown inline in Settings.
+
 ## [0.1.2] - 2026-12-01
 
 ### 简体中文

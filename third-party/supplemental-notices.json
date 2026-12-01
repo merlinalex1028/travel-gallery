@@ -5,6 +5,32 @@
   "packages": [
     {
       "ecosystem": "npm",
+      "name": "saxes",
+      "version": "6.0.0",
+      "license": "ISC",
+      "versionEvidence": {
+        "kind": "npm-registry-version",
+        "name": "saxes",
+        "version": "6.0.0",
+        "integrity": "sha512-xAg7SOnEhrm5zI3puOOKyy1OMcMlIJZYNJY7xLBwSze0UjhPLnWfj2GF2EpT0jmzaJKIWKHLsaSSajf35bcYnA=="
+      },
+      "review": {
+        "status": "source-notices-collected",
+        "reason": "Complete license text collected from the published npm version's gitHead; not a legal clearance."
+      },
+      "files": [
+        {
+          "repository": "lddubeau/saxes",
+          "commit": "211fa0ebec9b628affc09219199639887174bfc3",
+          "pathInRepository": "LICENSE",
+          "sourceUrl": "https://github.com/lddubeau/saxes/blob/211fa0ebec9b628affc09219199639887174bfc3/LICENSE",
+          "sha256": "0fac2374380621b22e6b50451057721a9c52935b02d16d106a9f04897f061d0e",
+          "file": "third-party/licenses/0fac2374380621b22.txt"
+        }
+      ]
+    },
+    {
+      "ecosystem": "npm",
       "name": "@esbuild/darwin-arm64",
       "version": "0.28.2",
       "license": "MIT",
