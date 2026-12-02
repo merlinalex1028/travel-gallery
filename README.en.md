@@ -172,6 +172,8 @@ pnpm site:build
 
 The frontend uses Vue 3, TypeScript, Pinia and Element Plus; the native app uses Rust, Tauri 2 and SQLite. Native development uses `com.travelgallery.development`; production uses `com.travelgallery.desktop`. Development and audits use isolated catalogs and owned temporary media, preserving production data and originals.
 
+Rust pagination integration tests combine a small import with transactional catalog fixtures while retaining real files, pagination, cancellation and source-hash checks. Dedicated tests cover batch imports and thumbnail processing.
+
 | Document                               | Contents                                                              |
 | :------------------------------------- | :-------------------------------------------------------------------- |
 | [Contributor rules](AGENTS.md)         | Isolation, verification, commits, README and website maintenance      |

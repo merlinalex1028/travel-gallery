@@ -4344,11 +4344,27 @@ fn rename_preview_analyzes_real_conflicts_offline_sources_and_is_not_an_executab
 #[test]
 fn rename_preview_paginates_a_frozen_snapshot_and_can_cancel_without_source_writes() {
     let f = Fixture::new();
-    for n in 0..125 {
-        f.picture(&format!("P_{n:03}.png"), n);
+    f.picture("P_000.png", 0);
+    let source = f.add();
+    // Pagination needs indexed files, not another batch of background thumbnail jobs.
+    {
+        let mut c = f.cat.connection().unwrap();
+        let tx = c.transaction().unwrap();
+        let mut insert = tx.prepare("INSERT INTO media_assets(id,source_id,relative_path,filename,extension,media_kind,byte_size,mtime_ms,indexed_at,updated_at) VALUES(?,?,?,?,'png','image',?,?,0,0)").unwrap();
+        for n in 1..125 {
+            let name = format!("P_{n:03}.png");
+            f.picture(&name, n);
+            let (size, mtime) = files::stamp(&f.source.join(&name)).unwrap();
+            insert
+                .execute(rusqlite::params![id(), source, name, name, size, mtime])
+                .unwrap();
+        }
+        drop(insert);
+        db::bump(&tx).unwrap();
+        tx.commit().unwrap();
     }
-    f.add();
     let before = hashes(&f.source);
+    assert_eq!(before.len(), 125);
     let snap = f
         .cat
         .call(
@@ -4356,6 +4372,7 @@ fn rename_preview_paginates_a_frozen_snapshot_and_can_cancel_without_source_writ
             json!({"filter":{},"sort":{"field":"filename","direction":"asc"}}),
         )
         .unwrap();
+    assert_eq!(snap["count"], 125);
     let rule = json!({"pattern":"编号_{seq}","start":7,"padding":3});
     let job = f
         .cat
@@ -4373,6 +4390,7 @@ fn rename_preview_paginates_a_frozen_snapshot_and_can_cancel_without_source_writ
             json!({"jobId":jid,"offset":0,"pageSize":500}),
         )
         .unwrap();
+    assert_eq!(first["summary"]["ready"], 125);
     assert_eq!(first["items"].as_array().unwrap().len(), 100);
     assert_eq!(first["nextOffset"], 100);
     assert_eq!(first["items"][0]["proposedFilename"], "编号_007.png");

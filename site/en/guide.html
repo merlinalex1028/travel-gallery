@@ -360,6 +360,11 @@ Get-FileHash .\Travel-Gallery-*-Windows-x64-setup.exe -Algorithm SHA256</code></
             SQLite. The website is independent static HTML. Requires Node.js 22, pnpm 10, Rust stable and
             Tauri platform prerequisites.
           </p>
+          <p>
+            Rust pagination integration tests use a small import and transactional catalog fixtures, keeping
+            real files, pagination, cancellation and source-hash checks. Import and thumbnail tests cover
+            those pipelines separately.
+          </p>
           <pre><code>pnpm install --frozen-lockfile
 pnpm dev          # Browser demo
 pnpm desktop      # Isolated native development

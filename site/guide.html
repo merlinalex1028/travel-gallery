@@ -293,6 +293,10 @@ Get-FileHash .\Travel-Gallery-*-Windows-x64-setup.exe -Algorithm SHA256</code></
             前端为 Vue 3、TypeScript、Pinia 与 Element Plus；原生端为 Rust、Tauri 2 与
             SQLite；官网为独立静态页面。需要 Node.js 22、pnpm 10、Rust stable 以及 Tauri 平台依赖。
           </p>
+          <p>
+            Rust
+            分页集成测试通过少量导入和事务化资料库夹具准备规模场景，保留实际文件、分页、取消与源文件哈希校验；导入和缩略图处理另有对应测试。
+          </p>
           <pre><code>pnpm install --frozen-lockfile
 pnpm dev          # Browser demo
 pnpm desktop      # Isolated native development

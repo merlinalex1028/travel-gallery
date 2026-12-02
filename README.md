@@ -173,6 +173,8 @@ pnpm test:rust
 
 前端使用 Vue 3、TypeScript、Pinia 与 Element Plus；桌面端使用 Rust、Tauri 2 与 SQLite。
 
+Rust 集成测试中的分页规模场景使用少量导入与事务化资料库夹具，并保留实际文件、分页、取消和源文件哈希校验；批量导入与缩略图处理由对应测试覆盖。
+
 原生开发固定使用 `com.travelgallery.development`；正式版使用 `com.travelgallery.desktop`。开发与验收必须使用隔离资料库和自有临时素材，不覆盖正式资料，也不修改用户原图。
 
 | 文档                            | 内容                                                    |
