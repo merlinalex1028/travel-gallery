@@ -83,7 +83,7 @@ Stable and prerelease builds are identified by the download entry. Read [Install
 
 The [bilingual changelog](CHANGELOG.md) records new app features, experience changes and fixes, plus compatibility and known issues that affect use. Starting with v0.1.2, GitHub Release pages and in-app update prompts provide the version's Chinese and English notes. Release pages list installation requirements, signing status and verification steps separately, with downloadable `CHANGELOG.md`, `RELEASE-NOTES.md` and `SHA256SUMS.txt`.
 
-v0.1.3 fixes in-app release notes: choose View release notes to read formatted Markdown in a separate dialog.
+v0.1.4 adds a Full metadata viewer for embedded and sidecar EXIF / IPTC / XMP, with source selection, search, expansion and copying. See [Full photo metadata](#full-photo-metadata).
 
 ### Checking and installing updates
 

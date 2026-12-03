@@ -6,6 +6,44 @@ Notable app features, changes, fixes, and compatibility or known issues that aff
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-03
+
+### 简体中文
+
+#### 新增
+
+- 在「照片详情 → 拍摄信息」新增「完整元数据」查看窗口，按来源查看内嵌 EXIF、IPTC、XMP、相机厂商信息及其他可识别字段，支持分组、搜索完整值、展开结构和复制。
+- 自动发现同目录 `IMG_0001.xmp`、`IMG_0001.jpg.xmp` 两类命名及 `.exif`、`.iptc`、`.iim`、`.exv`、`.mie` 附属文件，分别保留来源、重复字段、数组和多语言值；标明共享附属文件及大小写匹配歧义。
+- 随包 ExifTool 13.64 离线读取，无需另行安装工具。已有照片无需重新导入；再次打开或刷新会核对文件变化，来源不可访问时可查看已有缓存及上次读取时间。
+
+#### 升级与兼容性
+
+- 不新增资料库结构迁移。外部评分、标签和备注只读展示，不写入旅图整理记录，不改变时间线、地图或配对；原片与附属文件保持只读。完整元数据缓存可清理重建，并纳入缓存容量管理。
+
+#### 已知限制
+
+- 完整性以解析器可识别的照片元数据为准。每个来源限时 30 秒、输出上限 32 MiB，附属文件输入上限 32 MiB；损坏、无法读取和受限内容会明确提示，二进制块仅显示描述与大小。
+- 本次不包含 Apple AAE、Google 相册 JSON、视频完整元数据、元数据编辑及原附属文件复制导出。
+
+### English
+
+#### Added
+
+- Added a Full metadata viewer under Photo details → Shooting information. Browse embedded EXIF, IPTC, XMP, camera MakerNotes and other recognized fields by source, with grouping, full-value search, structured values and copying.
+- Automatically discovers same-folder `IMG_0001.xmp` and `IMG_0001.jpg.xmp` names, plus `.exif`, `.iptc`, `.iim`, `.exv` and `.mie` sidecars. Sources, duplicate fields, arrays and language alternatives remain separate; shared sidecars and ambiguous case-insensitive matches are identified.
+- Bundled ExifTool 13.64 reads metadata offline without a separate tool installation. Existing photos need no reimport. Reopening or refreshing checks file changes; an existing cache and its last read time remain available when sources are inaccessible.
+
+#### Upgrade and compatibility
+
+- No catalog schema migration is added. External ratings, tags and notes are display-only and do not change Travel Gallery review records, timelines, maps or pairing. Originals and sidecars remain read-only. Rebuildable metadata caches are included in cache clearing and capacity management.
+
+#### Known limitations
+
+- Completeness covers photo metadata recognized by the parser. Each source has a 30-second timeout and a 32 MiB output limit; sidecar input is limited to 32 MiB. Damaged, unreadable and limited content is identified. Binary blocks show descriptions and sizes only.
+- Apple AAE, Google Photos JSON, full video metadata, metadata editing and copying original sidecars are outside this feature.
+
+**完整差异 / Full comparison**: [v0.1.3...v0.1.4](https://github.com/merlinalex1028/travel-gallery/compare/v0.1.3...v0.1.4)
+
 ## [0.1.3] - 2026-12-01
 
 ### 简体中文
@@ -110,7 +148,8 @@ Notable app features, changes, fixes, and compatibility or known issues that aff
 - Supports macOS Apple Silicon (macOS 13+) and Windows x64 (Windows 10 / 11). Linux and Intel Mac installers are not provided.
 - Core browsing and organization work offline; optional updates connect to GitHub. Local AI and closed-eye hints are off by default and require separately imported model packages.
 
-[Unreleased]: https://github.com/merlinalex1028/travel-gallery/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/merlinalex1028/travel-gallery/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/merlinalex1028/travel-gallery/releases/tag/v0.1.4
 [0.1.3]: https://github.com/merlinalex1028/travel-gallery/releases/tag/v0.1.3
 [0.1.2]: https://github.com/merlinalex1028/travel-gallery/releases/tag/v0.1.2
 [0.1.1]: https://github.com/merlinalex1028/travel-gallery/releases/tag/v0.1.1
