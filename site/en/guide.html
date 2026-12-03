@@ -392,7 +392,8 @@ Get-FileHash .\Travel-Gallery-*-Windows-x64-setup.exe -Algorithm SHA256</code></
           <p>
             Rust pagination integration tests use a small import and transactional catalog fixtures, keeping
             real files, pagination, cancellation and source-hash checks. Import and thumbnail tests cover
-            those pipelines separately.
+            those pipelines separately. Photo metadata fixtures retain Chinese paths and use UTF-8 argument
+            streams to avoid Windows command-line code-page loss; app reads use read-only file handles.
           </p>
           <pre><code>pnpm install --frozen-lockfile
 pnpm dev          # Browser demo

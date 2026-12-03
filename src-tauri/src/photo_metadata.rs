@@ -829,6 +829,25 @@ pub(crate) fn remove_source_cache(cat: &Catalog, c: &Connection, sid: &str) -> R
 mod tests {
     use super::*;
 
+    // Windows Perl receives argv through the active ANSI code page. Feed fixture
+    // arguments as UTF-8 bytes instead, keeping the Chinese-path coverage intact.
+    // Production reads continue to pass an already-open file handle, not a path.
+    fn write_fixture_metadata(arguments: &[String]) -> std::process::Output {
+        assert!(arguments.iter().all(|arg| !arg.contains(['\n', '\r'])));
+        let mut cmd = command().unwrap();
+        cmd.args(["-@", "-"])
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped());
+        let mut child = cmd.spawn().unwrap();
+        {
+            let mut input = child.stdin.take().unwrap();
+            input.write_all(arguments.join("\n").as_bytes()).unwrap();
+            input.write_all(b"\n").unwrap();
+        }
+        child.wait_with_output().unwrap()
+    }
+
     struct Fixture {
         temp: tempfile::TempDir,
         catalog: Catalog,
@@ -1259,9 +1278,11 @@ mod tests {
         }
         for extension in ["exif", "exv", "mie"] {
             let output = f.root.join(format!("IMG.{extension}"));
-            let mut cmd = command().unwrap();
-            cmd.args(["-EXIF:Artist=own camera", "-o"]).arg(&output);
-            let result = cmd.output().unwrap();
+            let result = write_fixture_metadata(&[
+                "-EXIF:Artist=own camera 相机".into(),
+                "-o".into(),
+                output.to_str().unwrap().into(),
+            ]);
             assert!(
                 result.status.success(),
                 "{}",
@@ -1271,7 +1292,7 @@ mod tests {
         let result = f.get();
         assert_eq!(result["documents"].as_array().unwrap().len(), 4);
         for doc in result["documents"].as_array().unwrap().iter().skip(1) {
-            assert!(has(doc, "Artist", "own camera"), "{doc:#}");
+            assert!(has(doc, "Artist", "own camera 相机"), "{doc:#}");
         }
     }
 
@@ -1279,10 +1300,9 @@ mod tests {
     fn embedded_exif_iptc_xmp_and_large_values_are_not_limited_to_the_summary() {
         let f = Fixture::new();
         let long = "own long description ".repeat(8000);
-        let description = f.temp.path().join("description.txt");
+        let description = f.root.join("完整说明.txt");
         fs::write(&description, &long).unwrap();
-        let mut cmd = command().unwrap();
-        cmd.args([
+        let mut arguments: Vec<String> = [
             "-overwrite_original",
             "-EXIF:Make=Own Camera",
             "-EXIF:Model=Fixture",
@@ -1292,10 +1312,13 @@ mod tests {
             "-IPTC:Keywords=first",
             "-IPTC:Keywords=second",
             "-XMP-dc:Title=Own title",
-        ]);
-        cmd.arg(format!("-XMP-dc:Description<={}", description.display()))
-            .arg(f.root.join("IMG.jpg"));
-        let result = cmd.output().unwrap();
+        ]
+        .into_iter()
+        .map(str::to_owned)
+        .collect();
+        arguments.push(format!("-XMP-dc:Description<={}", description.display()));
+        arguments.push(f.root.join("IMG.jpg").to_str().unwrap().into());
+        let result = write_fixture_metadata(&arguments);
         assert!(
             result.status.success(),
             "{}",
@@ -1322,11 +1345,18 @@ mod tests {
         image::DynamicImage::new_rgb8(12, 8)
             .save(f.root.join("own.tiff"))
             .unwrap();
-        let mut cmd = command().unwrap();
-        cmd.args(["-DNGVersion=1.4.0.0", "-EXIF:Make=Own RAW", "-o"])
-            .arg(f.root.join("own.dng"))
-            .arg(f.root.join("own.tiff"));
-        assert!(cmd.output().unwrap().status.success());
+        let result = write_fixture_metadata(&[
+            "-DNGVersion=1.4.0.0".into(),
+            "-EXIF:Make=Own RAW".into(),
+            "-o".into(),
+            f.root.join("own.dng").to_str().unwrap().into(),
+            f.root.join("own.tiff").to_str().unwrap().into(),
+        ]);
+        assert!(
+            result.status.success(),
+            "{}",
+            String::from_utf8_lossy(&result.stderr)
+        );
         let output = probe(
             File::open(f.root.join("own.dng")).unwrap(),
             false,
@@ -1354,10 +1384,16 @@ mod tests {
             "{}",
             String::from_utf8_lossy(&result.stderr)
         );
-        let mut cmd = command().unwrap();
-        cmd.args(["-overwrite_original", "-XMP-dc:Title=Own HEIC title"])
-            .arg(&output);
-        assert!(cmd.output().unwrap().status.success());
+        let result = write_fixture_metadata(&[
+            "-overwrite_original".into(),
+            "-XMP-dc:Title=Own HEIC title".into(),
+            output.to_str().unwrap().into(),
+        ]);
+        assert!(
+            result.status.success(),
+            "{}",
+            String::from_utf8_lossy(&result.stderr)
+        );
         let before = files::sha256(&output, None).unwrap();
         let result = probe(
             File::open(&output).unwrap(),

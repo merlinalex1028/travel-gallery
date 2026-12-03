@@ -185,6 +185,8 @@ The frontend uses Vue 3, TypeScript, Pinia and Element Plus; the native app uses
 
 Rust pagination integration tests combine a small import with transactional catalog fixtures while retaining real files, pagination, cancellation and source-hash checks. Dedicated tests cover batch imports and thumbnail processing.
 
+Photo metadata tests generate owned fixtures in Chinese paths and pass UTF-8 argument streams to the bundled tool, avoiding Windows command-line code-page loss. App reads use read-only file handles.
+
 | Document                               | Contents                                                              |
 | :------------------------------------- | :-------------------------------------------------------------------- |
 | [Contributor rules](AGENTS.md)         | Isolation, verification, commits, README and website maintenance      |
