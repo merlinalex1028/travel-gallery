@@ -50,10 +50,10 @@
         <p class="eyebrow">TRAVEL GALLERY GUIDE</p>
         <a href="#start">Quick start</a><a href="#install">Installation and first launch</a
         ><a href="#language">Chinese and English</a><a href="#features">Features and shortcuts</a
-        ><a href="#live">Live Photo</a><a href="#export">Copy and story exports</a
-        ><a href="#updates">In-app updates</a><a href="#catalog">Catalog and privacy</a
-        ><a href="#models">Optional local analysis</a><a href="#versions">Release history</a
-        ><a href="#development">Development and builds</a>
+        ><a href="#metadata">Full metadata</a> <a href="#live">Live Photo</a
+        ><a href="#export">Copy and story exports</a><a href="#updates">In-app updates</a
+        ><a href="#catalog">Catalog and privacy</a><a href="#models">Optional local analysis</a
+        ><a href="#versions">Release history</a><a href="#development">Development and builds</a>
       </aside>
       <article class="guide-content">
         <div class="guide-intro">
@@ -216,6 +216,33 @@ Get-FileHash .\Travel-Gallery-*-Windows-x64-setup.exe -Algorithm SHA256</code></
             decoding; limited files remain indexed. RAW uses embedded JPEG previews, not full RAW development.
           </p>
         </section>
+        <section id="metadata">
+          <h2>Full photo metadata</h2>
+          <p>
+            Select a photo and open Photo details → Shooting information → Full metadata. Switch between
+            embedded information and each sidecar, then browse EXIF, IPTC, XMP, MakerNotes and other
+            recognized fields. Search full values, expand structures, language alternatives and arrays, or
+            copy a value or every field from the current source.
+          </p>
+          <p>
+            Supports IMG_0001.xmp and IMG_0001.jpg.xmp naming in the same folder, plus .exif, .iptc, .iim,
+            .exv and .mie. Sources and duplicate fields remain separate. Sidecars shared by same-stem RAW/JPEG
+            photos are identified. Exact basenames take priority; ambiguous case-insensitive matches are
+            reported. No cross-folder guessing or symbolic-link sidecars.
+          </p>
+          <p>
+            Existing photos need no reimport. Metadata is read locally when first opened; reopening or
+            refreshing checks file changes. When sources are unavailable, an existing cache shows its last
+            read time. External ratings, tags and notes are displayed without changing Travel Gallery review
+            records, timelines, maps or pairing. Originals and sidecars remain read-only.
+          </p>
+          <p>
+            Bundled ExifTool 13.64 runs offline. Unknown, damaged or partially read data is identified. Each
+            source has a 30-second timeout and a 32 MiB output limit; sidecar input is limited to 32 MiB.
+            Binary blocks show descriptions and sizes. Apple AAE, Google Photos JSON, full video metadata and
+            copying source sidecars are outside this feature.
+          </p>
+        </section>
         <section id="live">
           <h2>Live Photo pairing and playback</h2>
           <p>
@@ -235,8 +262,9 @@ Get-FileHash .\Travel-Gallery-*-Windows-x64-setup.exe -Algorithm SHA256</code></
             remain separate.
           </p>
           <p>
-            Apple-exported XMP is not used for pairing; its IPTC content is not currently imported. Travel
-            Gallery can separately generate tags, ratings and notes as XMP when exporting.
+            Apple-exported XMP is not used for pairing. View its metadata read-only in Full metadata; it does
+            not populate Travel Gallery review records. Exporting can separately generate Travel Gallery tags,
+            ratings and notes as XMP.
           </p>
         </section>
         <section id="export">
@@ -300,8 +328,9 @@ Get-FileHash .\Travel-Gallery-*-Windows-x64-setup.exe -Algorithm SHA256</code></
             model packages are not included; back them up separately.
           </p>
           <p>
-            Clearing cache removes only regenerable previews, preserving organization records. Offline sources
-            retain thumbnails and review results without the entire drive being misclassified as missing.
+            Clearing cache removes regenerable previews and full metadata, preserving organization records.
+            Offline sources retain thumbnails and review results without the entire drive being misclassified
+            as missing.
           </p>
           <p>
             Core browsing and organization run locally, with no account, photo uploads or telemetry. The

@@ -30,6 +30,16 @@ const cargo = json(process.execPath, [
 const texts = new Map(),
   records = new Map(),
   supplementalPath = 'third-party/supplemental-notices.json';
+const previousNoticePath = 'public/third-party-notices.txt';
+const previousNotice = existsSync(previousNoticePath) ? readFileSync(previousNoticePath, 'utf8') : '';
+const previousPieces = previousNotice.split(/\n\n================ NOTICE ([0-9a-f]{16}) ================\n/);
+const previousBodies = new Map();
+const previousExactBodies = new Set();
+for (let i = 1; i < previousPieces.length; i += 2) {
+  const body = previousPieces[i + 1].trim();
+  previousExactBodies.add(body);
+  previousBodies.set(body.replace(/\r\n/g, '\n'), body);
+}
 const supplemental = existsSync(supplementalPath)
   ? JSON.parse(readFileSync(supplementalPath, 'utf8')).packages
   : [];
@@ -52,7 +62,11 @@ function add(ecosystem, name, version, license, folder) {
   };
   if (record.license !== license) throw new Error(`Conflicting license declarations for ${key}`);
   function textId(text) {
-    const normalized = text.trim();
+    // Package archives may expose the same notice with host-dependent line endings.
+    const original = text.trim();
+    const normalized = previousExactBodies.has(original)
+      ? original
+      : (previousBodies.get(original.replace(/\r\n/g, '\n')) ?? original);
     if (!normalized) throw new Error(`Empty notice for ${key}`);
     const id = createHash('sha256').update(normalized).digest('hex').slice(0, 16);
     if (texts.has(id) && texts.get(id) !== normalized) throw new Error('Notice identifier collision');
@@ -173,18 +187,41 @@ const components = [...records.values()];
 const mediaTools = JSON.parse(readFileSync('third-party/media-tools/profile.json', 'utf8'));
 add('native', 'FFmpeg', mediaTools.version, 'LGPL-2.1-or-later', 'third-party/media-tools');
 components.push(records.get(`native:FFmpeg@${mediaTools.version}`));
+const metadataTools = JSON.parse(readFileSync('third-party/metadata-tools/profile.json', 'utf8'));
+add('native', 'ExifTool', metadataTools.version, metadataTools.license, 'third-party/metadata-tools');
+components.push(records.get(`native:ExifTool@${metadataTools.version}`));
+add(
+  'native',
+  'ExifTool-Windows-runtime',
+  metadataTools.version,
+  'CC0-1.0 AND bundled Strawberry Perl component licenses',
+  'third-party/metadata-tools/windows',
+);
+const metadataRuntime = records.get(`native:ExifTool-Windows-runtime@${metadataTools.version}`);
+metadataRuntime.nativeRuntimeReview = {
+  status: 'needs-review',
+  reason:
+    'Official portable runtime and complete upstream license materials collected; review the concrete Windows distribution and corresponding-source obligations before release.',
+};
+components.push(metadataRuntime);
 const builtMediaInfo = 'src-tauri/resources/media-tools/build-info.json';
 if (existsSync(builtMediaInfo)) {
   const built = JSON.parse(readFileSync(builtMediaInfo, 'utf8'));
   if (built.target === 'x86_64-pc-windows-msvc') {
-    if (!built.runtimePackages?.length) throw new Error('Windows media tools are missing their runtime notice inventory.');
+    if (!built.runtimePackages?.length)
+      throw new Error('Windows media tools are missing their runtime notice inventory.');
     for (const pkg of built.runtimePackages) {
       const folder = resolve('src-tauri/resources/media-tools', pkg.noticeDirectory);
       const within = relative(resolve('src-tauri/resources/media-tools/windows-toolchain'), folder);
-      if (within.startsWith('..') || isAbsolute(within)) throw new Error('Native runtime notice path escapes its package folder.');
+      if (within.startsWith('..') || isAbsolute(within))
+        throw new Error('Native runtime notice path escapes its package folder.');
       add('native', pkg.name, pkg.version, pkg.license, folder);
       const runtime = records.get(`native:${pkg.name}@${pkg.version}`);
-      runtime.nativeRuntimeReview = { status: 'needs-review', reason: 'Installed MSYS2 runtime package declarations and complete notice texts collected; concrete static-link and commercial distribution review remains.' };
+      runtime.nativeRuntimeReview = {
+        status: 'needs-review',
+        reason:
+          'Installed MSYS2 runtime package declarations and complete notice texts collected; concrete static-link and commercial distribution review remains.',
+      };
       components.push(runtime);
     }
   }
@@ -197,24 +234,37 @@ const missing = components
 const inventory = {
   generatedAt: new Date().toISOString(),
   scope:
-    'Installed npm package versions, Cargo metadata dependencies across platform alternatives and bundled native media tools; includes build tools',
+    'Installed npm package versions, Cargo metadata dependencies across platform alternatives and bundled native media/metadata tools; includes build tools',
   components,
   packagesWithoutRootNoticeFile: missingRoot,
   packagesWithoutAnyNoticeText: missing,
   packagesRequiringSupplementalReview: components
-    .filter((p) => p.supplementalReview?.status === 'needs-review' || p.nativeRuntimeReview?.status === 'needs-review')
+    .filter(
+      (p) =>
+        p.supplementalReview?.status === 'needs-review' || p.nativeRuntimeReview?.status === 'needs-review',
+    )
     .map((p) => `${p.ecosystem}:${p.name}@${p.version}`),
 };
 writeFileSync('third-party/dependency-inventory.json', JSON.stringify(inventory, null, 2) + '\n');
 const header =
-  'TRAVEL GALLERY — THIRD-PARTY NOTICES\n\nThis inventory includes development dependencies and platform alternatives, beyond the code distributed in any single build.\nFFmpeg/FFprobe 9.0.2 are separate bundled command-line programs under LGPL-2.1-or-later. Complete corresponding unmodified source, build configuration, verification record and license texts are in Contents/Resources/media-tools (macOS). FFmpeg is not owned by Travel Gallery. Test media are not bundled.\nMap geometry: Natural Earth, public domain. https://www.naturalearthdata.com/about/terms-of-use/\n\n';
+  'TRAVEL GALLERY — THIRD-PARTY NOTICES\n\nThis inventory includes development dependencies and platform alternatives, beyond the code distributed in any single build.\nFFmpeg/FFprobe 9.0.2 are separate bundled command-line programs under LGPL-2.1-or-later. Complete corresponding unmodified source, build configuration, verification record and license texts are in Contents/Resources/media-tools (macOS). FFmpeg is not owned by Travel Gallery. Test media are not bundled.\nExifTool 13.64 is a separate read-only metadata tool. Its unmodified source, license and verification manifest are bundled in metadata-tools. Windows includes the official portable runtime and its original license materials; platform alternatives are inventoried here. https://exiftool.org/\nMap geometry: Natural Earth, public domain. https://www.naturalearthdata.com/about/terms-of-use/\n\n';
 const table = components
   .map(
     (p) =>
       `${p.ecosystem}:${p.name}@${p.version} | ${p.license} | ${p.noticeTextIds.join(', ') || 'see package license declaration'}`,
   )
   .join('\n');
+// Retain the order of unchanged notice bodies; package discovery order differs by host.
+const previousOrder = [
+  ...previousNotice.matchAll(/================ NOTICE ([0-9a-f]{16}) ================/g),
+].map((match) => match[1]);
+const previousIndex = new Map(previousOrder.map((id, index) => [id, index]));
 const notices = [...texts]
+  .sort(
+    ([a], [b]) =>
+      (previousIndex.get(a) ?? Number.MAX_SAFE_INTEGER) - (previousIndex.get(b) ?? Number.MAX_SAFE_INTEGER) ||
+      a.localeCompare(b),
+  )
   .map(([id, text]) => `\n\n================ NOTICE ${id} ================\n${text}`)
   .join('');
 const provenance = components

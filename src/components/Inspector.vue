@@ -12,6 +12,8 @@ import type { AssetDetail } from '../services/contracts';
 import ReviewControls from './ReviewControls.vue';
 import QualityInspector from './quality/QualityInspector.vue';
 import LinkedPreviewDialog from './LinkedPreviewDialog.vue';
+import MetadataDialog from './metadata/MetadataDialog.vue';
+const metadataOpen = shallowRef(false);
 const app = useApp(),
   lib = useLibrary(),
   note = shallowRef(''),
@@ -216,6 +218,9 @@ async function confirmLink(id: string, second: string, type: 'live_photo' | 'raw
             <dd>{{ metadataValue(value) }}</dd></template
           >
         </dl>
+        <button v-if="asset.mediaKind === 'image'" class="text-btn" @click="metadataOpen = true">
+          <Icon name="info" :size="13" />{{ tr('完整元数据') }}
+        </button>
         <button v-if="!editingTime" class="text-btn" @click="editTime">
           <Icon name="pencil" :size="13" />{{ tr('修正拍摄时间') }}
         </button>
@@ -350,4 +355,5 @@ async function confirmLink(id: string, second: string, type: 'live_photo' | 'raw
     </div>
   </aside>
   <LinkedPreviewDialog v-if="linkedPreview" :asset="linkedPreview" @close="linkedPreview = null" />
+  <MetadataDialog v-if="metadataOpen" :asset="asset ?? null" @close="metadataOpen = false" />
 </template>

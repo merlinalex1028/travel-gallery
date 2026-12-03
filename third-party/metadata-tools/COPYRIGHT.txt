@@ -1,0 +1,10 @@
+ExifTool 13.64
+Copyright 2003-2026, Phil Harvey.
+Unmodified upstream source is distributed with the application.
+Redistributable under the same terms as Perl (Artistic License or GPL).
+Source: https://downloads.sourceforge.net/project/exiftool/Image-ExifTool-13.64.tar.gz
+SHA-256: dcb9f6be1f6705ee826a92d1522e3fec1d0b3749cdc061b03c46873d5fe204fc
+Artistic license text: https://raw.githubusercontent.com/Perl/perl5/v5.42.0/Artistic
+SHA-256: dd90d4f42e4dcadf5a7c09eea0189d93c7b37ae560c91f0f6d5233ed3b9292a2
+Repository notice copies normalize line endings, indentation and trailing whitespace.
+Exact upstream bytes remain in the corresponding bundled source/runtime archives.

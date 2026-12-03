@@ -51,9 +51,10 @@
       <aside class="guide-nav" aria-label="指南目录">
         <p class="eyebrow">TRAVEL GALLERY GUIDE</p>
         <a href="#start">快速开始</a><a href="#install">安装与首次启动</a><a href="#language">中英切换</a
-        ><a href="#features">功能与快捷键</a><a href="#live">Live Photo</a><a href="#export">复制与故事导出</a
-        ><a href="#updates">应用内更新</a><a href="#catalog">资料库与隐私</a><a href="#models">可选本地分析</a
-        ><a href="#versions">版本记录</a><a href="#development">开发与构建</a>
+        ><a href="#features">功能与快捷键</a><a href="#metadata">完整元数据</a> <a href="#live">Live Photo</a
+        ><a href="#export">复制与故事导出</a><a href="#updates">应用内更新</a
+        ><a href="#catalog">资料库与隐私</a><a href="#models">可选本地分析</a><a href="#versions">版本记录</a
+        ><a href="#development">开发与构建</a>
       </aside>
       <article class="guide-content">
         <div class="guide-intro">
@@ -178,6 +179,26 @@ Get-FileHash .\Travel-Gallery-*-Windows-x64-setup.exe -Algorithm SHA256</code></
             和视频预览取决于本机解码能力，受限文件仍保留索引。RAW 预览使用内嵌 JPEG，不是完整 RAW 显影。
           </p>
         </section>
+        <section id="metadata">
+          <h2>完整照片元数据</h2>
+          <p>
+            选中照片，在「照片详情 → 拍摄信息 → 完整元数据」查看。按内嵌信息和每个附属文件切换来源，分组查看
+            EXIF、IPTC、XMP、厂商信息及其他可识别字段；支持搜索完整值、展开结构、多语言和数组，以及单值复制或复制当前来源全部字段。
+          </p>
+          <p>
+            支持同目录 IMG_0001.xmp 与 IMG_0001.jpg.xmp 两类命名，以及
+            .exif、.iptc、.iim、.exv、.mie。多个来源和重复字段分别保留，同名 RAW / JPEG
+            共用附属文件会标明共享。主文件名优先精确匹配，大小写匹配有歧义时明确提示；不跨目录猜配，不读取符号链接附属文件。
+          </p>
+          <p>
+            已有照片无需重新导入；首次打开时本地读取，后续打开或刷新核对文件变化。来源不可访问时显示已有缓存及上次读取时间。外部评分、标签、备注等只展示，不改变旅图整理记录、时间线、地图或配对，原片和附属文件保持只读。
+          </p>
+          <p>
+            随包 ExifTool 13.64 离线处理；无法识别、损坏或部分读取会明确提示。每个来源限时 30 秒、输出上限 32
+            MiB，附属文件输入上限 32 MiB；二进制块只展示描述和大小。Apple AAE、Google 相册
+            JSON、视频完整元数据及来源附属文件复制导出不在此功能范围内。
+          </p>
+        </section>
         <section id="live">
           <h2>Live Photo 配对与播放</h2>
           <p>
@@ -194,7 +215,8 @@ Get-FileHash .\Travel-Gallery-*-Windows-x64-setup.exe -Algorithm SHA256</code></
             的按压和过渡效果。切图或关闭预览会停止播放。原文件保持独立。
           </p>
           <p>
-            Apple 导出的 XMP 不参与配对，当前不自动导入其中的 IPTC 内容；旅图导出时可另选生成标签、星级和备注
+            Apple 导出的 XMP
+            不参与配对，可在「完整元数据」中只读查看，不自动写入旅图整理记录；导出时可另选生成旅图标签、星级和备注
             XMP。
           </p>
         </section>
@@ -245,7 +267,7 @@ Get-FileHash .\Travel-Gallery-*-Windows-x64-setup.exe -Algorithm SHA256</code></
             本地资料库」备份或恢复索引、评分、标签、相册和任务。恢复前验证备份并自动备份当前库。资料库备份不含原始媒体和独立模型包，请分别备份。
           </p>
           <p>
-            清理缓存仅移除可再生成的预览，不重置整理记录。来源离线时保留缩略图和整理结果，不把整盘误判为缺失。
+            清理缓存移除可再生成的预览与完整元数据，不重置整理记录。来源离线时保留已有缓存和整理结果，不把整盘误判为缺失。
           </p>
           <p>
             核心浏览与整理在本机运行，无需账户、不上传照片、不收集遥测。离线地图使用 Natural Earth

@@ -19,6 +19,7 @@ pub mod export_options;
 pub mod export_errors;
 pub mod files;
 pub mod media;
+pub mod photo_metadata;
 pub mod media_response;
 pub mod platform_power;
 pub mod power;

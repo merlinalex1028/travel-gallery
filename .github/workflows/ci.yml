@@ -47,12 +47,16 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $tokens = $null
-          $errors = $null
-          [System.Management.Automation.Language.Parser]::ParseFile(
-              "$env:GITHUB_WORKSPACE/scripts/sign-windows.ps1", [ref]$tokens, [ref]$errors
-          ) | Out-Null
-          if ($errors.Count) { throw ($errors | Out-String) }
+          foreach ($script in @('sign-windows.ps1', 'sign-metadata-tools.ps1')) {
+              $tokens = $null
+              $errors = $null
+              [System.Management.Automation.Language.Parser]::ParseFile(
+                  "$env:GITHUB_WORKSPACE/scripts/$script", [ref]$tokens, [ref]$errors
+              ) | Out-Null
+              if ($errors.Count) { throw ($errors | Out-String) }
+          }
+      - run: node scripts/prepare-metadata-tools.mjs
+      - run: node --test scripts/tests/metadata-tools.test.mjs
       - run: pnpm test
       - run: pnpm build
       - run: cargo test --locked --manifest-path src-tauri/Cargo.toml

@@ -89,6 +89,8 @@ jobs:
           targets: aarch64-apple-darwin
       - run: pnpm install --frozen-lockfile
       - run: node --test scripts/tests/release.test.mjs scripts/tests/media-tools-build.test.mjs
+      - run: node scripts/prepare-metadata-tools.mjs
+      - run: node --test scripts/tests/metadata-tools.test.mjs
       - run: pnpm test
       - name: Build native media tools and notices
         run: |
@@ -188,6 +190,8 @@ jobs:
         run: '"TRAVEL_GALLERY_MSYS2_ROOT=$env:MSYS2_ROOT" >> $env:GITHUB_ENV'
       - run: pnpm install --frozen-lockfile
       - run: node --test scripts/tests/release.test.mjs scripts/tests/media-tools-build.test.mjs
+      - run: node scripts/prepare-metadata-tools.mjs
+      - run: node --test scripts/tests/metadata-tools.test.mjs
       - run: pnpm test
       - name: Build native media tools
         run: node scripts/build-media-tools.mjs
@@ -206,6 +210,9 @@ jobs:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Sign and verify bundled metadata runtime
+        if: env.RELEASE_SIGNING == 'signed'
+        run: ./scripts/sign-metadata-tools.ps1
       - name: Bundle NSIS installer with the selected signing mode
         run: node scripts/native.mjs tauri bundle --features desktop --target x86_64-pc-windows-msvc --bundles nsis --ci --config "$env:RUNNER_TEMP/travel-gallery-signing.json"
         env:
@@ -218,6 +225,7 @@ jobs:
           $installers = @(Get-ChildItem 'src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe')
           if ($installers.Count -ne 1) { throw 'Expected exactly one NSIS installer' }
           & ./scripts/sign-windows.ps1 -VerifyOnly -FilePath $installers[0].FullName
+          & ./scripts/sign-metadata-tools.ps1 -VerifyOnly
           foreach ($name in @('travel-gallery-ai', 'travel-gallery-quality', 'ffmpeg', 'ffprobe')) {
               & ./scripts/sign-windows.ps1 -VerifyOnly -FilePath "src-tauri/binaries/$name-x86_64-pc-windows-msvc.exe"
           }

@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { verifyMetadataTools } from './prepare-metadata-tools.mjs';
 
 if (process.platform !== 'win32' || process.arch !== 'x64')
   throw new Error(
@@ -21,6 +22,8 @@ const pnpm = (...args) =>
   );
 const started = Date.now();
 node('scripts/build-media-tools.mjs');
+node('scripts/prepare-metadata-tools.mjs');
+const metadataTools = verifyMetadataTools(path.join(root, 'src-tauri/resources/metadata-tools'));
 const smoke = path.join(root, 'artifacts', `windows-media-smoke-${started}.json`);
 node('scripts/smoke-media-tools.mjs', '--output', smoke);
 pnpm('notices');
@@ -66,6 +69,7 @@ const receipt = {
   architecture: 'x64',
   installer: stamp(path.join(installers, files[0])),
   bundleInputBinaries: binaries,
+  metadataTools,
   mediaSmokeReport: smoke,
   mediaTools: JSON.parse(
     readFileSync(path.join(root, 'src-tauri/resources/media-tools/build-info.json'), 'utf8'),

@@ -24,6 +24,7 @@ pub(crate) struct Inner {
     pub grants: Mutex<HashMap<PathBuf, (String, i64)>>,
     pub previews: Mutex<HashMap<String, (PathBuf, String)>>,
     pub cache_publish: Mutex<()>,
+    pub metadata: crate::photo_metadata::Runtime,
     pub tokens: Mutex<HashMap<String, Value>>,
     pub workers: (Mutex<tasks::WorkerState>, Condvar),
     pub decoders: (Mutex<media::DecodeState>, Condvar),
@@ -104,6 +105,7 @@ impl Catalog {
                 grants: Mutex::new(HashMap::new()),
                 previews: Mutex::new(HashMap::new()),
                 cache_publish: Mutex::new(()),
+                metadata: crate::photo_metadata::Runtime::default(),
                 tokens: Mutex::new(HashMap::new()),
                 workers: (Mutex::new(tasks::WorkerState::default()), Condvar::new()),
                 decoders: (Mutex::new(media::DecodeState::default()), Condvar::new()),
@@ -166,6 +168,11 @@ impl Catalog {
     pub fn call(&self, name: &str, r: Value) -> Result<Value> {
         #[cfg(feature = "performance-probe")]
         let _timing = crate::performance_probe::CommandTimer::start(name);
+        if name == "cancel_asset_metadata" {
+            let request = required(&r, "requestId")?;
+            if request.len() > 128 { return Err(AppError::new("INVALID_FILTER", "元数据请求无效")); }
+            return Ok(json!({"cancelled":self.inner.metadata.cancel(request)}));
+        }
         if name == "restore_catalog" {
             return self.restore(&r);
         }
@@ -201,6 +208,7 @@ impl Catalog {
             "create_burst_snapshot" => crate::bursts::snapshot(&mut c, &r),
             "get_cull_progress" => query::cull_progress(&c, &r),
             "get_asset" => self.detail(&c, required(&r, "assetId")?),
+            "get_asset_metadata" => crate::photo_metadata::get(self, &c, &r),
             "save_capture_time" => crate::capture_time::save(&mut c, &r),
             "get_asset_neighbors" => self.neighbors(&c, &r),
             "resolve_preview" => media::resolve(self, &mut c, &r),
@@ -507,6 +515,7 @@ impl Catalog {
         )? {
             return Err(AppError::new("DB_CONFLICT", "请先完成或取消后台任务"));
         }
+        crate::photo_metadata::remove_source_cache(self, c, sid)?;
         let tx = c.transaction()?;
         tx.execute("DELETE FROM export_run_items WHERE asset_id IN (SELECT id FROM media_assets WHERE source_id=?)",[sid])?;
         tx.execute("DELETE FROM media_assets WHERE source_id=?", [sid])?;

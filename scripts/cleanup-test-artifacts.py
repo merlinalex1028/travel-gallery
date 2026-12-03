@@ -113,10 +113,21 @@ def remove_target(path):
     return stats
 
 
+def select_targets(targets, requested):
+    if not requested:
+        return targets
+    selected = {path.absolute() for path in requested}
+    if not selected.issubset(set(targets)):
+        raise ValueError('Selected cleanup target is outside the reviewed generated scope')
+    return [path for path in targets if path in selected]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--apply', action='store_true')
     parser.add_argument('--include-build-cache', action='store_true')
+    parser.add_argument('--only-target', type=Path, action='append',
+                        help='Narrow cleanup to an exact target from the preview; repeat as needed')
     parser.add_argument('--report', type=Path, default=ROOT / 'docs/test-artifact-cleanup-latest.json')
     args = parser.parse_args()
     assert json.loads((ROOT / 'package.json').read_text())['name'] == 'travel-gallery'
@@ -146,6 +157,7 @@ def main():
         generated = ROOT / 'src-tauri/gen'
         if generated.exists():
             targets.append(generated)
+    targets = select_targets(targets, args.only_target)
     normal = Path.home() / 'Library/Application Support/com.travelgallery.desktop'
     normal_before = {str(p): sha(p) for p in normal.rglob('*') if p.is_file()}
     source_roots = [ROOT / p for p in ('src', 'src-tauri/src', 'src-tauri/tests', 'tests')]

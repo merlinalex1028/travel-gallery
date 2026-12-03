@@ -15,6 +15,7 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertFormalMacBundle, assertMacNativeTargets, macNativePrograms } from './formal-macos-bundle.mjs';
+import { verifyMetadataTools } from './prepare-metadata-tools.mjs';
 
 if (process.platform !== 'darwin') throw new Error('This packaging command requires macOS.');
 if (process.env.APPLE_SIGNING_IDENTITY && process.env.APPLE_SIGNING_IDENTITY !== '-')
@@ -27,6 +28,7 @@ if (!isAbsolute(bundle) || basename(bundle) !== 'Travel Gallery.app')
   throw new Error('The review bundle must be an absolute path named Travel Gallery.app.');
 if (!existsSync(bundle)) throw new Error('Build the release .app first with pnpm desktop:build.');
 assertFormalMacBundle(bundle);
+verifyMetadataTools(join(bundle, 'Contents/Resources/metadata-tools'));
 const [executable, ...workers] = macNativePrograms.map((name) => join('Contents', 'MacOS', name));
 for (const worker of workers) {
   if (!existsSync(join(bundle, worker)))
@@ -83,6 +85,7 @@ try {
   execFileSync('ditto', ['-x', '-k', temporary, extracted], { stdio: 'pipe' });
   const extractedBundle = join(extracted, 'Travel Gallery.app');
   assertFormalMacBundle(extractedBundle);
+  verifyMetadataTools(join(extractedBundle, 'Contents/Resources/metadata-tools'));
   execFileSync('codesign', ['--verify', '--deep', '--strict', extractedBundle], { stdio: 'pipe' });
   const executableHash = createHash('sha256')
     .update(readFileSync(join(bundle, executable)))

@@ -867,11 +867,12 @@ pub fn cache_stats(cat: &Catalog, c: &Connection) -> Result<Value> {
             bytes += e.metadata()?.len();
         }
     }
-    let count: i64 = c.query_row("SELECT count(*) FROM thumbnail_cache", [], |r| r.get(0))?;
+    let count: i64 = c.query_row("SELECT (SELECT count(*) FROM thumbnail_cache)+(SELECT count(*) FROM cache_access WHERE variant='metadata')", [], |r| r.get(0))?;
     Ok(json!({"bytes":bytes,"count":count}))
 }
 impl Catalog {
     pub fn clear_cache(&self, c: &mut Connection) -> Result<()> {
+        self.inner.metadata.cancel_all();
         let _publish = self.inner.cache_publish.lock().unwrap();
         let tx = c.transaction()?;
         tx.execute("DELETE FROM thumbnail_cache", [])?;
@@ -904,10 +905,16 @@ impl Catalog {
         for row in refs.query_map([], |r| r.get::<_, String>(0))? {
             referenced.insert(row?);
         }
+        let mut metadata = c.prepare("SELECT asset_id,last_access FROM cache_access WHERE variant='metadata'")?;
+        let metadata_rows = metadata.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))?
+            .collect::<std::result::Result<Vec<_>, _>>()?;
+        for (aid, _) in &metadata_rows {
+            referenced.insert(crate::photo_metadata::cache_name(aid));
+        }
         for entry in fs::read_dir(&self.inner.cache)? {
             let entry = entry?;
             let name = entry.file_name().to_string_lossy().into_owned();
-            let generated = name.strip_suffix(".jpg").is_some_and(|key| key.len() == 64 && key.bytes().all(|b| b.is_ascii_hexdigit()))
+            let generated = crate::photo_metadata::is_cache_name(&name) || name.strip_suffix(".jpg").is_some_and(|key| key.len() == 64 && key.bytes().all(|b| b.is_ascii_hexdigit()))
                 || [".part.jpg", ".conversion.jpg"].iter().any(|suffix| name.strip_suffix(suffix).is_some_and(|key| uuid::Uuid::parse_str(key).is_ok()));
             if !generated || referenced.contains(&name) || !entry.file_type()?.is_file() { continue; }
             let metadata = entry.metadata()?;
@@ -915,17 +922,23 @@ impl Catalog {
                 bytes = bytes.saturating_sub(metadata.len());
             }
         }
-        let mut st=c.prepare("SELECT t.asset_id,t.variant,t.cache_rel_path FROM thumbnail_cache t LEFT JOIN cache_access ca ON ca.asset_id=t.asset_id AND ca.variant=t.variant ORDER BY COALESCE(ca.last_access,t.created_at)")?;
-        let rows = st
+        let mut st=c.prepare("SELECT t.asset_id,t.variant,t.cache_rel_path,COALESCE(ca.last_access,t.created_at) FROM thumbnail_cache t LEFT JOIN cache_access ca ON ca.asset_id=t.asset_id AND ca.variant=t.variant")?;
+        let mut rows = st
             .query_map([], |r| {
                 Ok((
                     r.get::<_, String>(0)?,
                     r.get::<_, String>(1)?,
                     r.get::<_, String>(2)?,
+                    r.get::<_, i64>(3)?,
                 ))
             })?
             .collect::<std::result::Result<Vec<_>, _>>()?;
-        for (aid, v, p) in rows {
+        rows.extend(metadata_rows.into_iter().map(|(aid, at)| {
+            let name = crate::photo_metadata::cache_name(&aid);
+            (aid, "metadata".into(), name, at)
+        }));
+        rows.sort_by_key(|row| row.3);
+        for (aid, v, p, _) in rows {
             if bytes <= max {
                 break;
             }

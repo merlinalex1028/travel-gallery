@@ -1,0 +1,14 @@
+{
+  "version": "13.64",
+  "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+  "source": {
+    "archive": "Image-ExifTool-13.64.tar.gz",
+    "url": "https://downloads.sourceforge.net/project/exiftool/Image-ExifTool-13.64.tar.gz",
+    "sha256": "dcb9f6be1f6705ee826a92d1522e3fec1d0b3749cdc061b03c46873d5fe204fc"
+  },
+  "windows": {
+    "archive": "exiftool-13.64_64.zip",
+    "url": "https://downloads.sourceforge.net/project/exiftool/exiftool-13.64_64.zip",
+    "sha256": "72c29c44d1e860eebcaefa71692d979af9858fe9a6d7d791a5e7f1dac77804af"
+  }
+}

@@ -69,6 +69,7 @@ Stable and prerelease builds are identified by the download entry. Read [Install
 | Feature                       | What you can do                                                                                                        |
 | :---------------------------- | :--------------------------------------------------------------------------------------------------------------------- |
 | **Library and filters**       | Browse photos and videos; filter by filename, folder, time, format, tags and ratings; save smart filters               |
+| **Photo metadata**            | View embedded and sidecar EXIF / IPTC / XMP by source; group, search, expand full values and copy fields               |
 | **Focused culling**           | Keep / Maybe / Reject, star ratings, favorites, notes, multi-photo comparison and undo                                 |
 | **Duplicates and similarity** | Use file-byte SHA-256 for exact duplicates, with separate visual-similarity and burst groups for manual review         |
 | **Trips and places**          | Create albums, explore timelines and offline maps, and organize travel stories                                         |
@@ -94,6 +95,16 @@ In-app updates support **macOS Apple Silicon / Windows x64 release builds** and 
 
 If an older app has no update setting, install a release containing this feature manually first. Publishers must configure the free update-signing key and publish update assets as described in the [release guide](docs/RELEASING.md).
 
+### Full photo metadata
+
+Select a photo and open **Photo details → Shooting information → Full metadata**. The sidebar retains its summary. The separate viewer shows embedded information and each sidecar independently, with EXIF, IPTC, XMP, MakerNotes and other recognized fields. Search full values, expand arrays, language alternatives and custom structures, or copy a value or every field from the current source. Duplicate fields retain their source and location.
+
+Supports same-folder `IMG_0001.xmp` and `IMG_0001.jpg.xmp` naming, plus `.exif`, `.iptc`, `.iim`, `.exv` and `.mie` sidecars. Multiple sources remain separate; sidecars shared by same-stem RAW / JPEG photos are identified. Exact basenames take priority, with case-insensitive matching only when unambiguous. No cross-folder guessing or symbolic-link sidecars. Apple AAE and Google Photos JSON are outside this feature.
+
+Existing photos need no reimport. Opening the viewer reads locally; reopening or refreshing checks originals and sidecars for changes. When a source is unavailable, an existing cache shows its last read time. After clearing the cache, reconnect the source to read again. External ratings, tags and notes are displayed without changing Travel Gallery review records, timelines, maps or pairing. Originals and sidecars remain read-only.
+
+Bundled ExifTool 13.64 runs offline without uploading media or installing or downloading tools at runtime. Completeness covers metadata recognized by the parser; unknown, damaged and partially read content is identified. Each source has a 30-second timeout and a 32 MiB output limit; sidecar input is limited to 32 MiB. Limits never silently produce a complete-read status. Binary blocks show descriptions and sizes without expanding image pixels. This viewer supports photos; videos retain their existing summaries. See [bundled media tools](docs/MEDIA-TOOLS.md) for tools and licenses.
+
 ### Live Photo pairing and preview
 
 The library toolbar offers **All / Photos**, with no separate **Video** tab. Live Photos remain available through their photo cards and the viewer's `LIVE` badge.
@@ -102,7 +113,7 @@ For unmodified originals exported by Apple Photos, Travel Gallery reads Apple co
 
 The viewer has a small `LIVE` badge at the top left. Hover over it to play the confirmed MOV silently once in the same frame. Leaving stops playback and restores the photo. The clip does not loop while you hover; leave and re-enter to replay. Focus the badge and press Enter / Space, or tap on a touch screen, to play or stop. Changing photos or closing the viewer stops playback. Candidates do not play or confirm automatically; reviews still apply to the current photo. Playback depends on local decoding. Retry or open the companion MOV in the system app if needed. This previews the companion video without Apple's native press-and-transition effects.
 
-Apple-exported XMP is an optional IPTC sidecar; it is not used for pairing and its contents are not currently imported. Exports can include confirmed companion originals; **Include XMP** separately generates Travel Gallery's tags, ratings and notes. Photos and videos stay separate and are never re-encoded into one file.
+Apple-exported XMP is an optional metadata sidecar and is not used for pairing. View its IPTC / XMP content read-only in **Full metadata**; it does not populate Travel Gallery review records. Exports can include confirmed companion originals; **Include XMP** separately generates Travel Gallery's tags, ratings and notes. Photos and videos stay separate and are never re-encoded into one file.
 
 ### Keep your hands on the keyboard
 

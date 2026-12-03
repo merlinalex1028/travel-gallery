@@ -49,6 +49,7 @@ src-tauri/binaries/travel-gallery-quality-*
 src-tauri/binaries/ffmpeg-*
 src-tauri/binaries/ffprobe-*
 src-tauri/resources/media-tools/
+src-tauri/resources/metadata-tools/
 *.safetensors
 *.onnx
 *.tflite

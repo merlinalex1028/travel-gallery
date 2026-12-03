@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-01T10:23:14.407Z",
-  "scope": "Installed npm package versions, Cargo metadata dependencies across platform alternatives and bundled native media tools; includes build tools",
+  "generatedAt": "2026-12-03T12:11:20.003Z",
+  "scope": "Installed npm package versions, Cargo metadata dependencies across platform alternatives and bundled native media/metadata tools; includes build tools",
   "components": [
     {
       "ecosystem": "npm",
@@ -4872,6 +4872,98 @@
         }
       ],
       "hasRootNotice": true
+    },
+    {
+      "ecosystem": "native",
+      "name": "ExifTool",
+      "version": "13.64",
+      "license": "Artistic-1.0-Perl OR GPL-1.0-or-later",
+      "noticeTextIds": [
+        "07e216833796a616",
+        "ca195cce3fb5cdd6"
+      ],
+      "noticeSources": [
+        {
+          "kind": "packageFile",
+          "file": "COPYRIGHT.txt",
+          "noticeTextId": "07e216833796a616"
+        },
+        {
+          "kind": "packageFile",
+          "file": "LICENSE.txt",
+          "noticeTextId": "ca195cce3fb5cdd6"
+        }
+      ],
+      "hasRootNotice": true
+    },
+    {
+      "ecosystem": "native",
+      "name": "ExifTool-Windows-runtime",
+      "version": "13.64",
+      "license": "CC0-1.0 AND bundled Strawberry Perl component licenses",
+      "noticeTextIds": [
+        "b137cd62d4207a2c",
+        "eb2b84676116646e",
+        "64bd0cfff2830463",
+        "422b13cba7e45f51",
+        "3ddc970e1d767260",
+        "6746c30ea0dd2569",
+        "0a68eb5564a029d2",
+        "534c209e71def384",
+        "0dab9b739efcdb72"
+      ],
+      "noticeSources": [
+        {
+          "kind": "packageFile",
+          "file": "COPYRIGHT.txt",
+          "noticeTextId": "b137cd62d4207a2c"
+        },
+        {
+          "kind": "packageFile",
+          "file": "LICENSES-01.txt",
+          "noticeTextId": "eb2b84676116646e"
+        },
+        {
+          "kind": "packageFile",
+          "file": "LICENSES-02.txt",
+          "noticeTextId": "64bd0cfff2830463"
+        },
+        {
+          "kind": "packageFile",
+          "file": "LICENSES-03.txt",
+          "noticeTextId": "422b13cba7e45f51"
+        },
+        {
+          "kind": "packageFile",
+          "file": "LICENSES-04.txt",
+          "noticeTextId": "3ddc970e1d767260"
+        },
+        {
+          "kind": "packageFile",
+          "file": "LICENSES-05.txt",
+          "noticeTextId": "6746c30ea0dd2569"
+        },
+        {
+          "kind": "packageFile",
+          "file": "LICENSES-06.txt",
+          "noticeTextId": "0a68eb5564a029d2"
+        },
+        {
+          "kind": "packageFile",
+          "file": "LICENSES-07.txt",
+          "noticeTextId": "534c209e71def384"
+        },
+        {
+          "kind": "packageFile",
+          "file": "LICENSES-08.txt",
+          "noticeTextId": "0dab9b739efcdb72"
+        }
+      ],
+      "hasRootNotice": true,
+      "nativeRuntimeReview": {
+        "status": "needs-review",
+        "reason": "Official portable runtime and complete upstream license materials collected; review the concrete Windows distribution and corresponding-source obligations before release."
+      }
     },
     {
       "ecosystem": "npm",
@@ -18609,6 +18701,7 @@
   "packagesRequiringSupplementalReview": [
     "cargo:block2@0.6.2",
     "cargo:dispatch2@0.3.1",
+    "native:ExifTool-Windows-runtime@13.64",
     "npm:lodash-unified@1.0.3",
     "cargo:objc2@0.6.5",
     "cargo:objc2-app-kit@0.3.2",

@@ -114,6 +114,38 @@ export interface AssetDetail extends AssetSummary {
   preview: PreviewCapability;
   tagIds: Id[];
 }
+/** Source metadata is read-only and never changes AssetReview or capture-time corrections. */
+export type MetadataValue =
+  string | number | boolean | null | MetadataValue[] | { [key: string]: MetadataValue };
+export interface MetadataEntry {
+  key: string;
+  group: string;
+  location: string;
+  tag: string;
+  tagId: MetadataValue;
+  label: string;
+  value: MetadataValue;
+  displayValue: MetadataValue;
+  dataType: string | null;
+  rawValue: MetadataValue;
+}
+export interface MetadataDocument {
+  kind: 'embedded' | 'sidecar';
+  relativePath: string;
+  format: string;
+  shared: boolean;
+  status: 'available' | 'empty' | 'partial' | 'unreadable';
+  entries: MetadataEntry[];
+  issues: string[];
+}
+export interface AssetMetadata {
+  assetId: Id;
+  parserVersion: string;
+  readAt: number;
+  fromCache: boolean;
+  stale: boolean;
+  documents: MetadataDocument[];
+}
 export interface PreviewCapability {
   canThumbnail: boolean;
   canScreenPreview: boolean;
@@ -585,6 +617,11 @@ export interface QualityResults {
   pageSize: number;
 }
 export interface Commands {
+  get_asset_metadata: {
+    request: { assetId: Id; requestId: string; refresh?: boolean };
+    result: AssetMetadata;
+  };
+  cancel_asset_metadata: { request: { requestId: string }; result: { cancelled: boolean } };
   get_quality_status: { request: { filter: AssetFilter }; result: QualityStatus };
   set_detail_enabled: { request: { enabled: boolean }; result: { updated: boolean } };
   set_eyes_enabled: { request: { enabled: boolean }; result: { updated: boolean } };

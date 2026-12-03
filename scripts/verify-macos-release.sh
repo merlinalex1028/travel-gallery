@@ -6,6 +6,7 @@ set -euo pipefail
 
 bundle="src-tauri/target/aarch64-apple-darwin/release/bundle"
 app="$bundle/macos/Travel Gallery.app"
+node scripts/prepare-metadata-tools.mjs --verify "$app/Contents/Resources/metadata-tools"
 shopt -s nullglob
 images=("$bundle"/dmg/*.dmg)
 [[ ${#images[@]} -eq 1 ]] || { echo "Expected exactly one release DMG" >&2; exit 1; }

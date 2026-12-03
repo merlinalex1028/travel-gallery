@@ -9,6 +9,7 @@ import { TEMPORARY_FILTER_MESSAGE, temporaryFilterField } from './savedFilters';
 import type {
   AppSettings,
   AssetDetail,
+  MetadataEntry,
   AssetFilter,
   AssetSort,
   BurstGroup,
@@ -414,6 +415,37 @@ export async function demoCall(name: keyof Commands, request: unknown): Promise<
               },
             }
           : {}),
+      };
+    }
+    case 'cancel_asset_metadata':
+      return { cancelled: true };
+    case 'get_asset_metadata': {
+      const a = state.assets.find((a) => a.id === r.assetId);
+      if (!a || a.mediaKind !== 'image') throw { message: '照片不存在' };
+      const entry = (group: string, tag: string, label: string, value: MetadataEntry['value']): MetadataEntry => ({
+        key: `${group}:${tag}`, group, location: group, tag, tagId: tag, label,
+        value, displayValue: value, dataType: null, rawValue: null,
+      });
+      return {
+        assetId: a.id, parserVersion: '13.64', readAt: Date.now(), fromCache: false, stale: false,
+        documents: [
+          { kind: 'embedded', relativePath: a.relativePath, format: a.extension, shared: false,
+            status: 'available', issues: [], entries: [
+              entry('EXIF', 'Model', '相机型号', a.cameraModel),
+              entry('EXIF', 'DateTimeOriginal', '原始拍摄时间', a.captureLocal),
+              entry('EXIF', 'ExposureTime', '曝光时间', '1/250'),
+              entry('EXIF', 'FNumber', '光圈', 'f/4'),
+              entry('IPTC', 'Keywords', '关键词', ['自有演示数据', '川西']),
+              entry('XMP', 'Title', '标题', { 'x-default': '高原晨光', 'en-US': 'Morning light' }),
+              entry('MakerNotes', 'LensModel', '镜头型号', 'FE 24-70mm F2.8 GM II'),
+            ] },
+          { kind: 'sidecar', relativePath: a.relativePath.replace(/\.[^.]+$/, '.xmp'), format: 'xmp',
+            shared: false, status: 'available', issues: [], entries: [
+              entry('XMP', 'Description', '说明', '这是独立 XMP 中的演示说明，仅展示来源信息。'),
+              entry('XMP', 'Rating', '外部评分', '3'),
+              entry('XMP', 'TravelDetails', '自定义信息', { location: '川西', languages: ['中文', 'English'] }),
+            ] },
+        ],
       };
     }
     case 'get_asset': {

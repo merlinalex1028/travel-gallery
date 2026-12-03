@@ -2,7 +2,7 @@
   "productName": "Travel Gallery Offline Bench",
   "identifier": "com.travelgallery.offlineaudit",
   "build": {
-    "beforeBuildCommand": "node scripts/build-media-tools.mjs && pnpm exec vue-tsc --noEmit && pnpm exec vite build --mode performance --outDir dist-offline-canary",
+    "beforeBuildCommand": "node scripts/build-media-tools.mjs && node scripts/prepare-metadata-tools.mjs && pnpm exec vue-tsc --noEmit && pnpm exec vite build --mode performance --outDir dist-offline-canary",
     "frontendDist": "../dist-offline-canary"
   },
   "app": {

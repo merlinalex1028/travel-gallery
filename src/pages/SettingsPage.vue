@@ -66,7 +66,7 @@ async function restore() {
 }
 async function clear(rebuild = false) {
   const ok = await ElMessageBox.confirm(
-    tr('只清理可再生成的预览缓存。照片、评分、标签和旅行相册不会改变。'),
+    tr('只清理可再生成的预览与元数据缓存。照片、评分、标签和旅行相册不会改变。'),
     rebuild ? tr('清理并重建缩略图') : tr('清理预览缓存'),
     { confirmButtonText: tr('确认清理'), cancelButtonText: tr('取消') },
   )
@@ -274,7 +274,7 @@ onMounted(async () => {
       <div class="setting-row">
         <div>
           <strong>{{ tr('缓存空间上限') }}</strong>
-          <p>{{ tr('按最近使用情况淘汰预览，不影响整理记录') }}</p>
+          <p>{{ tr('按最近使用情况淘汰预览与元数据缓存，不影响整理记录') }}</p>
         </div>
         <CustomSelect
           v-model="app.settings.cacheLimitGb"
@@ -290,7 +290,7 @@ onMounted(async () => {
       </div>
       <div class="setting-row">
         <div>
-          <strong>{{ tr('当前预览缓存') }}</strong>
+          <strong>{{ tr('当前预览与元数据缓存') }}</strong>
           <p>{{ bytes(cache.bytes) }} · {{ cache.count }} {{ tr('个缓存条目') }}</p>
         </div>
         <div class="row">

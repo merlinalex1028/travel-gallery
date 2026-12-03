@@ -2,7 +2,7 @@
   "productName": "Travel Gallery Bench",
   "identifier": "com.travelgallery.benchmark",
   "build": {
-    "beforeBuildCommand": "node scripts/build-media-tools.mjs && pnpm exec vue-tsc --noEmit && pnpm exec vite build --mode performance --outDir dist-performance",
+    "beforeBuildCommand": "node scripts/build-media-tools.mjs && node scripts/prepare-metadata-tools.mjs && pnpm exec vue-tsc --noEmit && pnpm exec vite build --mode performance --outDir dist-performance",
     "frontendDist": "../dist-performance"
   },
   "app": {

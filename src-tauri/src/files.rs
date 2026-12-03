@@ -86,11 +86,11 @@ impl FileVersion {
         Self::regular(metadata, Some(identity), token)
     }
     #[cfg(unix)]
-    fn from_file(file: &File) -> Result<Self> {
+    pub(crate) fn from_file(file: &File) -> Result<Self> {
         Self::from_metadata(file.metadata()?)
     }
     #[cfg(windows)]
-    fn from_file(file: &File) -> Result<Self> {
+    pub(crate) fn from_file(file: &File) -> Result<Self> {
         use std::os::windows::{fs::MetadataExt, io::AsRawHandle};
         use windows_sys::Win32::Storage::FileSystem::{
             FileBasicInfo, GetFileInformationByHandle, GetFileInformationByHandleEx,
