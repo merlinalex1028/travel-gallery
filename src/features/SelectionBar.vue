@@ -100,7 +100,7 @@ async function addToTrip() {
         {{ tr('开始挑片') }}<Icon name="next" :size="14" /></button
       ><button
         class="text-btn"
-        :disabled="!!lib.snapshot || lib.count < 2 || lib.count > 4"
+        :disabled="lib.queryUnavailable || !!lib.pending || !!lib.snapshot || lib.count < 2 || lib.count > 4"
         @click="$emit('compare')"
       >
         {{ tr('对比') }}</button

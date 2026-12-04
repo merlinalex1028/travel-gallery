@@ -46,3 +46,17 @@ it('keeps active review text readable across both ends of the keep and maybe gra
     expect(contrast(text, color)).toBeGreaterThanOrEqual(4.5);
   }
 });
+it.each([':root', ':root.dark'])(
+  'keeps %s comparison captions, active indicators and focus visible',
+  (selector) => {
+    const colors = { ...palette(':root'), ...palette(selector) };
+    for (const foreground of ['muted', 'text-secondary', 'accent-ink']) {
+      expect(contrast(colors[foreground]!, colors.surface!)).toBeGreaterThanOrEqual(4.5);
+    }
+    for (const surface of ['surface', 'bg']) {
+      expect(contrast(colors.text!, colors[surface]!)).toBeGreaterThanOrEqual(3);
+      expect(contrast(colors['accent-ink']!, colors[surface]!)).toBeGreaterThanOrEqual(3);
+    }
+    expect(contrast(colors.text!, colors['danger-bg']!)).toBeGreaterThanOrEqual(4.5);
+  },
+);

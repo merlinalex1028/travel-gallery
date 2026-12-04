@@ -17,6 +17,7 @@ defineEmits<{
 <template>
   <article
     class="media-card"
+    :data-asset-id="asset.id"
     :class="{
       selected,
       kept: asset.review.pickState === 'keep',

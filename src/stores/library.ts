@@ -38,7 +38,8 @@ export const useLibrary = defineStore('library', () => {
     scrollTop = shallowRef(0);
   const history = shallowRef<string[]>([]),
     pending = shallowRef(0),
-    session = shallowRef<CullSession | null>(null);
+    session = shallowRef<CullSession | null>(null),
+    filterRevision = shallowRef(0);
   let generation = 0,
     selectionGeneration = 0,
     detailGeneration = 0,
@@ -135,6 +136,7 @@ export const useLibrary = defineStore('library', () => {
     }
   }
   function setFilter(value: AssetFilter) {
+    filterRevision.value++;
     detailGeneration++;
     detail.value = null;
     focusId.value = '';
@@ -143,6 +145,14 @@ export const useLibrary = defineStore('library', () => {
     Object.assign(filter, value);
     scrollTop.value = 0;
     if (!snapshot.value) clearSelection();
+  }
+  // Navigation can abandon its own pending read without touching review writes.
+  function cancelSearch(expectedGeneration: number) {
+    if (generation !== expectedGeneration || (!loading.value && !loadingMore.value)) return;
+    generation++;
+    loading.value = false;
+    loadingMore.value = false;
+    needsFirstPage.value = true;
   }
   function select(asset: AssetSummary, event?: MouseEvent | KeyboardEvent) {
     if (queryUnavailable.value) return;
@@ -326,6 +336,9 @@ export const useLibrary = defineStore('library', () => {
     total,
     cursor,
     fingerprint,
+    catalogEpoch,
+    queryGeneration: () => generation,
+    cancelSearch,
     loading,
     loadingMore,
     needsFirstPage,
@@ -341,6 +354,7 @@ export const useLibrary = defineStore('library', () => {
     history,
     pending,
     session,
+    filterRevision,
     count,
     target,
     isSelected,

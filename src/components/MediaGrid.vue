@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { tr } from '../i18n';
 
-import { computed, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from 'vue';
 import { useVirtualizer } from '@tanstack/vue-virtual';
 import type { AssetSummary } from '../services/contracts';
 import MediaCard from './MediaCard.vue';
+import type { GridAnchor } from '../composables/compareNavigation';
 const props = defineProps<{
   items: AssetSummary[];
   density: number;
@@ -63,6 +64,49 @@ const virtualizer = useVirtualizer(
   })),
 );
 const rows = computed(() => virtualizer.value.getVirtualItems());
+function captureAnchor(): GridAnchor {
+  const top = viewport.value?.scrollTop ?? 0;
+  const row = rows.value.find((row) => row.end > top && gridRows.value[row.index]?.items.length);
+  const assets = row
+    ? gridRows.value
+        .slice(row.index)
+        .flatMap((row) => row.items)
+        .slice(0, 8)
+    : [];
+  return {
+    assetId: assets[0]?.id,
+    nearbyIds: assets.map((asset) => asset.id),
+    offset: row ? Math.max(0, top - row.start) : 0,
+  };
+}
+async function restoreAnchor(id: string, offset: number, current: () => boolean, focusId = id) {
+  await nextTick();
+  if (!current() || !viewport.value) return false;
+  width.value = viewport.value.clientWidth || viewport.value.getBoundingClientRect().width || width.value;
+  await nextTick();
+  virtualizer.value.measure();
+  await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+  if (!current() || !viewport.value) return false;
+  const index = gridRows.value.findIndex((row) => row.items.some((asset) => asset.id === id));
+  if (index < 0) return false;
+  // The measurements include date headers and the current number of columns.
+  const position = virtualizer.value.getOffsetForIndex(index, 'start')?.[0];
+  if (position === undefined) return false;
+  viewport.value.scrollTop = position + offset;
+  virtualizer.value.scrollToOffset(position + offset, { behavior: 'auto' });
+  await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+  if (!current()) return false;
+  const card = [...(viewport.value?.querySelectorAll<HTMLElement>('[data-asset-id]') ?? [])].find(
+    (card) => card.dataset.assetId === focusId,
+  );
+  const bounds = viewport.value?.getBoundingClientRect(),
+    cardBounds = card?.getBoundingClientRect();
+  if (!card || !bounds || !cardBounds || cardBounds.bottom <= bounds.top || cardBounds.top >= bounds.bottom)
+    return false;
+  card.focus({ preventScroll: true });
+  return true;
+}
+defineExpose({ captureAnchor, restoreAnchor });
 watch(
   () => rows.value.at(-1)?.index,
   (n) => {

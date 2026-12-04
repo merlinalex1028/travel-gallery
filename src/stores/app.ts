@@ -28,6 +28,28 @@ export const useApp = defineStore('app', () => {
     jobs = shallowRef<JobSummary[]>([]),
     trips = shallowRef<Trip[]>([]),
     saved = shallowRef<SavedFilter[]>([]);
+  const tripsState = shallowRef<'idle' | 'loading' | 'ready' | 'error'>('idle'),
+    tripsError = shallowRef('');
+  let tripsRequest: Promise<void> | undefined;
+  function loadTrips() {
+    if (tripsRequest) return tripsRequest;
+    tripsState.value = 'loading';
+    tripsError.value = '';
+    tripsRequest = api('list_trips', undefined)
+      .then((value) => {
+        trips.value = value;
+        tripsState.value = 'ready';
+      })
+      .catch((error) => {
+        tripsState.value = 'error';
+        tripsError.value = errorMessage(error);
+        throw error;
+      })
+      .finally(() => {
+        tripsRequest = undefined;
+      });
+    return tripsRequest;
+  }
   const settings = reactive<AppSettings>(settingsWithDefaults());
   const systemTheme = matchMedia('(prefers-color-scheme: dark)');
   const systemDark = shallowRef(systemTheme.matches);
@@ -58,14 +80,13 @@ export const useApp = defineStore('app', () => {
       api('list_sources', undefined),
       api('list_jobs', { cursor: null, pageSize: 100 }),
       api('list_tags', undefined),
-      api('list_trips', undefined),
+      loadTrips(),
       api('list_saved_filters', undefined),
       api('get_app_status', undefined),
     ]);
     sources.value = results[0];
     jobs.value = results[1].items;
     tags.value = results[2];
-    trips.value = results[3];
     saved.value = results[4];
     watcher.value = results[5].watcher;
     catalogEpoch.value = results[5].catalogEpoch;
@@ -120,6 +141,9 @@ export const useApp = defineStore('app', () => {
     sources,
     jobs,
     trips,
+    tripsState,
+    tripsError,
+    loadTrips,
     saved,
     tags,
     watcher,

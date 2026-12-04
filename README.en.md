@@ -127,6 +127,14 @@ Apple-exported XMP is an optional metadata sidecar and is not used for pairing. 
 | `Tab`           | Toggle details            |
 | `⌘/Ctrl + Z`    | Undo organization changes |
 
+### Comparing photos and returning
+
+Select 2–4 photos explicitly in the library, filtered results or a trip album, then click **Compare**. The header names the current photo. Clicking or focusing controls within a card changes that target. Flags, ratings and favorites affect only the specified photo; **Keep this photo** does not reject the others. Zoom and pan can be synchronized across all panes or controlled separately. Smaller windows allow scrolling to all cards and controls.
+
+**Back to results** or Esc returns to the entry and restores the query, selection and position that can be verified. A refreshed return loads at most four pages, or 480 items. Unverified or no-longer-matching photos are explained, never treated as deleted merely because they are unloaded, and replacements are not selected automatically. A new query, other navigation or restarting invalidates the old entry. A confirmed deleted trip returns to the library; failed trip reads remain retryable.
+
+Failed photo records can be reread individually. Returning waits for accepted operations. Unconfirmed saves offer status checks without automatically resubmitting flags or undo; confirmed saves with failed detail refreshes only reread the details. After a bounded wait, you can leave and check later; queued changes that have not been submitted are cancelled.
+
 ## Privacy and originals
 
 **Core browsing and organization run locally.** Indexes, ratings, tags and albums live in local SQLite. No cloud account or photo uploads. The photo map uses a bundled Natural Earth overview without online map requests.

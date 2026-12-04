@@ -8,6 +8,7 @@ import { ElMessage, ElMessageBox } from 'element-plus';
 import { useApp } from '../stores/app';
 import { useLibrary } from '../stores/library';
 import { useMediaKeyboard } from '../composables/keyboard';
+import { useCompareNavigation } from '../composables/compareNavigation';
 import { api } from '../services/api';
 import { TEMPORARY_FILTER_MESSAGE, temporaryFilterField } from '../services/savedFilters';
 import type { AssetFilter, AssetSummary } from '../services/contracts';
@@ -23,6 +24,9 @@ const app = useApp(),
   route = useRoute(),
   router = useRouter(),
   filterOpen = shallowRef(route.path === '/filter' && route.query.showResults !== '1');
+const navigation = useCompareNavigation(router);
+const mediaGrid = useTemplateRef<InstanceType<typeof MediaGrid>>('mediaGrid');
+const resultsHeading = useTemplateRef<HTMLElement>('resultsHeading');
 const context = shallowRef<{ x: number; y: number } | null>(null);
 const contextMenu = useTemplateRef<HTMLElement>('contextMenu');
 let contextTrigger: HTMLElement | null = null;
@@ -30,7 +34,7 @@ const groupBy = shallowRef<'day' | 'month' | 'none'>('day');
 watch(
   () => lib.pending,
   (current, previous) => {
-    if (!current && previous) void lib.search();
+    if (!current && previous && !navigation.initializing.value) void lib.search();
   },
 );
 const trip = computed(() => app.trips.find((t) => t.id === route.params.id));
@@ -60,18 +64,34 @@ const title = computed(
             ? tr('筛选结果')
             : tr('全部媒体')),
 );
-onMounted(() => {
-  if (route.params.id) lib.setFilter({ collectionId: String(route.params.id) });
-  void lib.search();
-});
+function initialize(force = false, previousPath?: string) {
+  return navigation.initialize(
+    {
+      path: route.fullPath,
+      previousPath,
+      groupBy,
+      grid: () => mediaGrid.value,
+      heading: () => resultsHeading.value,
+    },
+    force,
+  );
+}
 watch(
-  () => route.params.id,
-  (id, previousId) => {
-    if (id) lib.setFilter({ collectionId: String(id) });
-    else if (previousId && lib.filter.collectionId) lib.setFilter({});
-    void lib.search();
+  () => [route.fullPath, navigation.initializationRevision.value] as const,
+  ([, revision], previous) => {
+    if (['/library', '/filter'].includes(route.path) || /^\/trips\/[^/]+$/.test(route.path))
+      void initialize(!!previous && revision !== previous[1], previous?.[0]);
   },
+  { immediate: true, flush: 'sync' },
 );
+function loadMore() {
+  if (navigation.initializing.value || lib.queryUnavailable) return;
+  void lib.search(true);
+}
+function retryResults() {
+  if (navigation.hasRestoreIntent(route.fullPath)) void initialize(true);
+  else void lib.search();
+}
 function setFilter(filter: AssetFilter) {
   lib.setFilter(filter);
   void lib.search();
@@ -163,7 +183,10 @@ async function saveFilter() {
     }, tr('智能筛选已保存'));
 }
 function compare() {
-  if (lib.count >= 2 && lib.count <= 4 && !lib.snapshot) void router.push('/compare');
+  void navigation.enter(
+    mediaGrid.value?.captureAnchor() ?? { assetId: lib.focusId, nearbyIds: [], offset: 0 },
+    groupBy.value,
+  );
 }
 async function showContext(asset: AssetSummary, event: MouseEvent) {
   if (lib.queryUnavailable) return;
@@ -227,12 +250,18 @@ useMediaKeyboard((key, event) => {
 });
 </script>
 <template>
-  <div class="library-page">
+  <div
+    class="library-page"
+    @pointerdown.capture="navigation.userInteraction"
+    @keydown.capture="navigation.userInteraction"
+    @touchstart.capture="navigation.userInteraction"
+    @wheel.capture="navigation.userInteraction"
+  >
     <div class="library-primary">
       <div class="page-heading">
         <div>
           <div class="eyebrow">YOUR JOURNEY, FRAME BY FRAME</div>
-          <h1>
+          <h1 ref="resultsHeading" tabindex="-1">
             {{ title
             }}<span v-if="!lib.queryUnavailable" class="heading-count">{{
               lib.total.toLocaleString(locale)
@@ -305,14 +334,34 @@ useMediaKeyboard((key, event) => {
           </button>
         </div>
       </div>
+      <div v-if="route.params.id && trip && app.tripsState === 'error'" class="notice warning" role="alert">
+        <span>{{ tr('暂时无法读取旅行相册') }} · {{ app.tripsError }}</span>
+        <button class="text-btn" @click="initialize(true)">{{ tr('重试') }}</button>
+      </div>
       <EmptyState
-        v-if="lib.error"
+        v-if="route.params.id && !trip && app.tripsState === 'error'"
+        icon="warning"
+        :title="tr('暂时无法读取旅行相册')"
+        :description="app.tripsError"
+        :action="tr('重试')"
+        error
+        @action="initialize(true)"
+      />
+      <div
+        v-else-if="route.params.id && !trip && app.tripsState !== 'ready'"
+        class="gallery-skeleton"
+        role="status"
+      >
+        {{ tr('正在读取旅行相册…') }}
+      </div>
+      <EmptyState
+        v-else-if="lib.error"
         icon="warning"
         :title="tr('暂时无法加载媒体')"
         :description="lib.error"
         :action="tr('刷新结果')"
         error
-        @action="lib.search()"
+        @action="retryResults"
       />
       <div v-else-if="lib.loading && !lib.items.length" class="gallery-skeleton">
         <div v-for="i in 9" :key="i" class="skeleton" />
@@ -343,6 +392,7 @@ useMediaKeyboard((key, event) => {
         @action="app.total ? setFilter({}) : (app.importOpen = true)"
       /><MediaGrid
         v-else
+        ref="mediaGrid"
         :inert="lib.queryUnavailable"
         :aria-busy="lib.loading"
         :items="lib.items"
@@ -367,7 +417,7 @@ useMediaKeyboard((key, event) => {
             lib.apply({ isFavorite: !$event.review.isFavorite }, { kind: 'explicit', assetIds: [$event.id] }),
           )
         "
-        @load-more="lib.search(true)"
+        @load-more="loadMore"
         @context="showContext"
         @scroll="lib.scrollTop = $event"
       />

@@ -7,6 +7,7 @@ import { locale, t } from './i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { useApp } from './stores/app';
 import { useLibrary } from './stores/library';
+import { useCompareNavigation } from './composables/compareNavigation';
 import { clearPreviewCache } from './composables/preview';
 import { native } from './services/api';
 import MainNav from './components/MainNav.vue';
@@ -19,6 +20,7 @@ const app = useApp(),
   lib = useLibrary(),
   route = useRoute(),
   router = useRouter();
+const navigation = useCompareNavigation(router);
 const componentLocale = computed(() => (locale.value === 'en-US' ? enUS : zhCN));
 watchEffect(() => {
   document.documentElement.lang = locale.value;
@@ -62,10 +64,12 @@ onMounted(async () => {
         // A small watched-directory scan can start and finish between polls.
         detailRefreshPending = true;
         detailRefreshRetries = 1;
-        if (!immersive.value) await lib.search();
+        if (!immersive.value && !navigation.initializing.value) await lib.search();
+        else if (navigation.initializing.value) navigation.dirty();
       } else if (
         app.running.some((j) => j.type === 'SCAN') &&
         lib.items.length <= 120 &&
+        !navigation.initializing.value &&
         ['/library', '/filter'].includes(route.path)
       )
         await lib.search();

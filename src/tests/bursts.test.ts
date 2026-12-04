@@ -74,7 +74,16 @@ it('keeps only the latest shooting query and opens all members through a frozen 
 it('preserves a trip filter when the map drills into the shared results page', async () => {
   const { router, lib } = await setup('/filter?showResults=1');
   lib.setFilter({ collectionId: 'trip', gpsCell: [43.47, 11.88] });
-  invoke.mockResolvedValue({ items: [], total: 0, nextCursor: null, queryFingerprint: 'trip-cell' });
+  invoke.mockImplementation(async (name: string) => {
+    if (name === 'list_trips')
+      return [
+        { id: 'trip', name: 'Trip' },
+        { id: 'second', name: 'Second trip' },
+      ];
+    if (name === 'query_assets')
+      return { items: [], total: 0, nextCursor: null, queryFingerprint: 'trip-cell' };
+    throw new Error(name);
+  });
   const wrapper = shallowMount(LibraryPage, { global: { plugins: [router] } });
   await flushPromises();
   expect(lib.filter).toEqual({ collectionId: 'trip', gpsCell: [43.47, 11.88] });
