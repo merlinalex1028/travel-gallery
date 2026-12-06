@@ -135,6 +135,12 @@ Select 2–4 photos explicitly in the library, filtered results or a trip album,
 
 Failed photo records can be reread individually. Returning waits for accepted operations. Unconfirmed saves offer status checks without automatically resubmitting flags or undo; confirmed saves with failed detail refreshes only reread the details. After a bounded wait, you can leave and check later; queued changes that have not been submitted are cancelled.
 
+### Dates and places within a trip
+
+Expand **Dates and places** inside a trip album. Choose the local capture day recorded in the media (or an unknown date), then click an aggregate map point or coordinate button to show the intersection in the existing photo list. Date counts exclude the active date and location; the map follows the date. Changing dates keeps the location condition. Use **Clear location** when the intersection is empty. Photos without GPS remain available by date and are excluded while a location condition is active. Aggregate points are not actual stops; the map uses the bundled offline overview and never infers locations.
+
+Changing dates or selecting photos does not move the map. Zoom manually or use **Fit photo locations**. The panel and controls scroll while leaving room for photos. The ordinary viewer’s back button, Esc and browser Back restore a valid entry’s date, location, camera and confirmed selection/focus. Requeries verify at most four pages, 480 items, without selecting substitutes. Leaving the trip, changing trips or starting a new query invalidates the old entry. Map or location-query failures leave dates and photos usable. Offline, unreadable or unloaded files do not imply deleted catalog records.
+
 ## Privacy and originals
 
 **Core browsing and organization run locally.** Indexes, ratings, tags and albums live in local SQLite. No cloud account or photo uploads. The photo map uses a bundled Natural Earth overview without online map requests.

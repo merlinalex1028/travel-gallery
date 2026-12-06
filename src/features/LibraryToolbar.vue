@@ -10,7 +10,15 @@ import type { AssetFilter } from '../services/contracts';
 import Icon from '../components/Icon.vue';
 const app = useApp(),
   lib = useLibrary();
-defineEmits<{ filter: []; save: []; refresh: [] }>();
+const props = defineProps<{ tripId?: string }>();
+const emit = defineEmits<{ filter: []; save: []; refresh: []; commit: [filter: AssetFilter] }>();
+function commit(filter: AssetFilter) {
+  if (props.tripId) emit('commit', { ...filter, collectionId: props.tripId });
+  else {
+    lib.setFilter(filter);
+    void lib.search();
+  }
+}
 const activeCount = computed(
   () =>
     Object.values(lib.filter).filter((v) => v !== undefined && v !== '' && (!Array.isArray(v) || v.length))
@@ -74,12 +82,28 @@ const chips = computed(() =>
     })),
 );
 function quick(kind: '' | 'image') {
-  lib.filter.mediaKinds = kind ? [kind] : undefined;
-  void lib.search();
+  if (props.tripId) commit({ ...lib.filter, mediaKinds: kind ? [kind] : undefined });
+  else {
+    lib.filter.mediaKinds = kind ? [kind] : undefined;
+    void lib.search();
+  }
 }
 function remove(key: string) {
-  delete lib.filter[key as keyof AssetFilter];
-  void lib.search();
+  if (props.tripId) {
+    const filter = { ...lib.filter };
+    delete filter[key as keyof AssetFilter];
+    commit(filter);
+  } else {
+    delete lib.filter[key as keyof AssetFilter];
+    void lib.search();
+  }
+}
+function combine(value: boolean) {
+  if (props.tripId) commit({ ...lib.filter, combineLinked: value });
+  else {
+    lib.filter.combineLinked = value;
+    void lib.search();
+  }
 }
 </script>
 <template>
@@ -95,10 +119,7 @@ function remove(key: string) {
         ><input
           type="checkbox"
           :checked="lib.filter.combineLinked !== false"
-          @change="
-            lib.filter.combineLinked = ($event.target as HTMLInputElement).checked;
-            lib.search();
-          "
+          @change="combine(($event.target as HTMLInputElement).checked)"
         />{{ tr('合并配套') }}</label
       >
       <button class="btn small-btn" :class="{ tinted: activeCount }" @click="$emit('filter')">
@@ -148,14 +169,17 @@ function remove(key: string) {
   <div v-if="chips.length" class="filter-chips">
     <span v-for="chip in chips" :key="chip.key" class="filter-chip"
       >{{ chip.label
-      }}<button :aria-label="tr('移除{0}筛选', { 0: chip.label })" @click="remove(chip.key)">
+      }}<button
+        v-if="chip.key !== 'collectionId' || !tripId"
+        :aria-label="tr('移除{0}筛选', { 0: chip.label })"
+        @click="remove(chip.key)"
+      >
         <Icon name="close" :size="12" /></button></span
     ><button
       class="text-btn"
       @click="
         () => {
-          lib.setFilter({});
-          lib.search();
+          commit({});
         }
       "
     >

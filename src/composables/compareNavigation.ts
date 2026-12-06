@@ -21,6 +21,7 @@ type LibraryView = {
   heading: () => HTMLElement | null;
 };
 type Entry = {
+  kind: 'compare' | 'viewer';
   token: string;
   path: string;
   filter: AssetFilter;
@@ -130,7 +131,7 @@ function createOwner(router: Router, pinia?: Pinia) {
     if (tripMissing(to.path)) return fallback(REMOVED_TRIP);
     const saved = entry.value;
     if (
-      from.path === '/compare' &&
+      (from.path === '/compare' || from.path.startsWith('/viewer/')) &&
       saved &&
       saved.phase !== 'invalid' &&
       compareToken === saved.token &&
@@ -162,18 +163,21 @@ function createOwner(router: Router, pinia?: Pinia) {
       return;
     }
     if (runningPath && runningPath !== to.fullPath) stop();
-    if (to.path === '/compare') {
-      const token = router.options.history.state.tgCompareToken;
+    if (to.path === '/compare' || to.path.startsWith('/viewer/')) {
+      const token =
+        to.path === '/compare'
+          ? router.options.history.state.tgCompareToken
+          : router.options.history.state.tgTripViewerToken;
       compareToken = typeof token === 'string' ? token : '';
       if (entry.value?.token !== compareToken) invalidate();
     } else {
       if (
         entry.value &&
         (trustedPath(router, to) !== entry.value.path ||
-          (from.path !== '/compare' && from.fullPath !== to.fullPath))
+          (from.path !== '/compare' && !from.path.startsWith('/viewer/') && from.fullPath !== to.fullPath))
       )
         invalidate();
-      if (from.path === '/compare') compareToken = '';
+      if (from.path === '/compare' || from.path.startsWith('/viewer/')) compareToken = '';
     }
     const token = router.options.history.state.tgCompareNotice;
     if (notice && token === notice.token && to.path === '/library') {
@@ -186,6 +190,7 @@ function createOwner(router: Router, pinia?: Pinia) {
       return;
     const position = router.options.history.state.position;
     const saved: Entry = {
+      kind: 'compare',
       token: crypto.randomUUID(),
       path,
       filter: JSON.parse(JSON.stringify(lib.filter)),
@@ -210,10 +215,65 @@ function createOwner(router: Router, pinia?: Pinia) {
       throw error;
     }
   }
+  async function enterViewer(anchor: GridAnchor, groupBy: Entry['groupBy'], assetId: string) {
+    const path = trustedPath(router, router.currentRoute.value);
+    if (!path?.startsWith('/trips/') || lib.queryUnavailable || lib.snapshot) return;
+    const position = router.options.history.state.position;
+    const saved: Entry = {
+      kind: 'viewer',
+      token: crypto.randomUUID(),
+      path,
+      filter: JSON.parse(JSON.stringify(lib.filter)),
+      sort: { ...lib.sort },
+      ids: [...lib.selected],
+      focusId: assetId,
+      anchor,
+      groupBy,
+      pages: Math.max(1, Math.ceil(lib.items.length / 120)),
+      epoch: app.catalogEpoch,
+      createdAt: Date.now(),
+      position: typeof position === 'number' ? position : undefined,
+      dirty: false,
+      phase: 'active',
+    };
+    entry.value = saved;
+    try {
+      const failure = await router.push({
+        path: `/viewer/${assetId}`,
+        state: { tgTripViewerToken: saved.token },
+      });
+      if (failure && entry.value === saved) invalidate();
+    } catch (error) {
+      if (entry.value === saved) invalidate();
+      throw error;
+    }
+  }
+  function viewerContext() {
+    return (
+      entry.value?.kind === 'viewer' &&
+      entry.value.phase !== 'invalid' &&
+      router.options.history.state.tgTripViewerToken === entry.value.token
+    );
+  }
+  async function closeViewer() {
+    const saved = entry.value;
+    if (!viewerContext() || !saved) return router.replace(fallback('照片入口已失效，已回到图库。'));
+    if (tripMissing(saved.path)) return router.replace(fallback(REMOVED_TRIP));
+    const history = router.options.history.state;
+    if (
+      saved.position !== undefined &&
+      history.position === saved.position + 1 &&
+      history.back === saved.path
+    )
+      router.back();
+    else return router.replace({ path: saved.path, state: { tgTripViewerReturnToken: saved.token } });
+  }
   function compareIds() {
     const saved = entry.value;
     const token = router.options.history.state.tgCompareToken;
-    return saved && saved.phase !== 'invalid' && saved.token === token ? [...saved.ids] : [];
+    return saved && saved.kind === 'compare' && saved.phase !== 'invalid' && saved.token === token
+      ? [...saved.ids]
+      : [];
   }
   async function close() {
     if (closing) return;
@@ -410,6 +470,9 @@ function createOwner(router: Router, pinia?: Pinia) {
       );
     },
     enter,
+    enterViewer,
+    viewerContext,
+    closeViewer,
     compareIds,
     close,
     initialize,

@@ -1,3 +1,4 @@
+import { useCompareNavigation } from './compareNavigation';
 import { tr } from '../i18n';
 import { computed, onMounted, onUnmounted, shallowRef, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
@@ -120,7 +121,11 @@ export function useViewer() {
       retryNeedsRefresh.value = false;
       saved.value = true;
       asset.value = a;
-      if (!culling.value && route.params.assetId !== id) await router.replace(`/viewer/${id}`);
+      if (!culling.value && route.params.assetId !== id)
+        await router.replace({
+          path: `/viewer/${id}`,
+          state: { tgTripViewerToken: router.options.history.state.tgTripViewerToken ?? '' },
+        });
       lib.focusId = id;
       lib.detail = a;
       complete.value = false;
@@ -364,6 +369,11 @@ export function useViewer() {
     void actions
       .catch(() => {})
       .then(() => {
+        if (!culling.value && !!router.options.history.state.tgTripViewerToken) {
+          lib.session = null;
+          void useCompareNavigation(router).closeViewer();
+          return;
+        }
         const session = lib.session;
         if (session?.returnFilter) lib.setFilter(session.returnFilter);
         if (session?.returnSort) Object.assign(lib.sort, session.returnSort);
