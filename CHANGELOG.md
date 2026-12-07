@@ -6,6 +6,44 @@ Notable app features, changes, fixes, and compatibility or known issues that aff
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-07
+
+### 简体中文
+
+#### 新增
+
+- 旅行相册新增可折叠的「日期与地点」面板，按媒体当地拍摄日或未知日期筛选，再点击离线地图聚合点或坐标按钮，在原照片列表查看日期与地点的交集。无 GPS 照片仍可按日期浏览；地点条件开启时仅显示该位置的照片，交集为空时可单独清除地点。
+
+#### 改进与修复
+
+- 从图库、筛选结果或旅行相册进入 2–4 图对比后，返回按钮、Esc 与后退可恢复有效入口中的查询、选区及可确认的浏览位置；不再一律跳回全部图库。新查询或其他导航使旧入口失效，原旅行已确认不存在时安全返回图库，读取失败时保留重试。
+- 对比页明确当前操作照片、逐图标记与同步缩放的作用范围，区分记录读取失败、保存状态不明和保存成功后的刷新失败；重读不重复提交标记，输入与控件焦点保留各自的键盘操作。
+- 普通查看器返回旅行时保留有效入口的日期、地点、地图视口与可确认的选区和焦点。切日期或选照片默认不移动地图，迟到的查询与聚类缩放不会覆盖较新的操作；地图资源或位置查询失败时仍可使用日期与照片列表。
+- 旅行内清空条件保留当前旅行范围，窄窗中的面板与控件区可滚动并为照片列表保留浏览空间。
+
+#### 使用限制
+
+- 需要重新查询以恢复位置时，最多核实四页、480 项；未加载或不再匹配的照片不自动选中替代项，也不被当作已删除。地图聚合点不代表真实停留点，不推断缺失的 GPS。
+
+### English
+
+#### Added
+
+- Added a collapsible Dates and places panel within trip albums. Filter by the local capture day recorded in the media or an unknown date, then click an offline aggregate map point or coordinate button to show the intersection in the existing photo list. Photos without GPS remain available by date; an active location condition shows only photos there and can be cleared independently when the intersection is empty.
+
+#### Improved and fixed
+
+- Returning from a 2–4 photo comparison through the back button, Esc or history Back restores a valid library, filtered-results or trip entry's query, selection and verifiable position instead of always opening the full library. New queries or other navigation invalidate the old entry. Confirmed removed trips return safely to the library; failed reads remain retryable.
+- Comparison controls identify the current photo and the scope of per-photo decisions and synced zoom. Record-read failures, unconfirmed saves and refresh failures after successful saves are distinguished; rereading does not resubmit flags, and fields and focused controls retain their keyboard behavior.
+- Returning from the ordinary viewer to a trip preserves a valid entry's date, location, camera and confirmed selection/focus. Date changes and photo selection leave the camera in place. Late queries and cluster expansion cannot override newer operations; dates and photos remain usable if map resources or location queries fail.
+- Clearing conditions within a trip keeps the trip scope. Panels and controls scroll in smaller windows while leaving room to browse photos.
+
+#### Usage limits
+
+- Position restoration that needs a new query verifies at most four pages, 480 items. Unloaded or nonmatching photos do not select substitutes automatically and are not treated as deleted. Map aggregates are not actual stops and do not infer missing GPS.
+
+**完整差异 / Full comparison**: [v0.1.4...v0.1.5](https://github.com/merlinalex1028/travel-gallery/compare/v0.1.4...v0.1.5)
+
 ## [0.1.4] - 2026-12-03
 
 ### 简体中文

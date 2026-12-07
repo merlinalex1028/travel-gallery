@@ -212,6 +212,8 @@ Rust 集成测试中的分页规模场景使用少量导入与事务化资料库
 | [官网源码](site/)               | 独立静态页面；`pnpm site:build` 构建到 `dist/site`      |
 | [第三方许可材料](third-party/)  | 依赖清单与许可文本；应用设置中也可离线查看              |
 
+稳定标签从 v0.1.5 起要求四处旅图源码版本与标签一致。维护者先同步并提交版本，运行 `RELEASE_TAG=v0.1.5 node scripts/release.mjs check-version` 和 changelog 预检；最终提交的双平台 Verify 均成功后再推标签。历史标签与预发布的重试约定见 [发布指南](docs/RELEASING.md)。
+
 ## 反馈
 
 发现问题，或想让某个整理步骤更顺手？欢迎提交 [Issue](https://github.com/merlinalex1028/travel-gallery/issues)，附上平台、应用版本与复现步骤。分享截图或日志前，请检查私人照片、文件路径和其他个人信息。

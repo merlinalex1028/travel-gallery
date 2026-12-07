@@ -425,6 +425,12 @@ Get-FileHash .\Travel-Gallery-*-Windows-x64-setup.exe -Algorithm SHA256</code></
         <section id="development">
           <h2>Development and builds</h2>
           <p>
+            Stable tags from v0.1.5 require matching app source versions committed before release. Both macOS
+            and Windows Verify jobs must pass for the final commit before tagging. Preflight:
+            RELEASE_TAG=v0.1.5 node scripts/release.mjs check-version. See the source release guide for
+            historical-tag and prerelease retries.
+          </p>
+          <p>
             The frontend uses Vue 3, TypeScript, Pinia and Element Plus; the native app uses Rust, Tauri 2 and
             SQLite. The website is independent static HTML. Requires Node.js 22, pnpm 10, Rust stable and
             Tauri platform prerequisites.

@@ -51,7 +51,8 @@ macOS 更新附件是 `.app.tar.gz`（DMG 继续用于首次安装）；Windows 
 本地创建 tag 前检查：
 
 ```sh
-RELEASE_TAG=v0.1.2 node scripts/release.mjs check-changelog
+RELEASE_TAG=v0.1.5 node scripts/release.mjs check-changelog
+RELEASE_TAG=v0.1.5 node scripts/release.mjs check-version
 node --test scripts/tests/release.test.mjs scripts/tests/media-tools-build.test.mjs
 ```
 
@@ -72,7 +73,16 @@ git push origin v0.1.0-rc.2
 
 只为已经包含工作流的提交创建标签。标签也可用 `v0.1.0` 等稳定版本；预发布后缀生成 prerelease。版本数字不使用前导零，三个字段不超过 `65535`，不接受 build metadata。
 
-工作流在一次性 runner checkout 中同步 package.json、Tauri 配置、Cargo.toml 和 Cargo.lock 的项目版本，不回写仓库或移动标签。FFmpeg/FFprobe 从固定校验值的源码在目标平台构建；安装包不包含本机资料库、测试照片和模型权重。
+从稳定版 `v0.1.5` 起，创建标签前必须将 `package.json`、`src-tauri/tauri.conf.json`、`src-tauri/Cargo.toml` 和 `src-tauri/Cargo.lock` 中旅图自身的版本同步到目标版本并提交。不要替换依赖的同名版本数值。可复用现有函数：
+
+```sh
+node --input-type=module -e "import { synchronizeVersion } from './scripts/release.mjs'; synchronizeVersion(process.cwd(), 'v0.1.5');"
+RELEASE_TAG=v0.1.5 node scripts/release.mjs check-version
+```
+
+`check-version` 不修改文件，核对四处旅图版本；省略 `RELEASE_TAG` 时以 `package.json` 为基准。主分支双平台 Verify 工作流运行该检查；发布 `resolve` 对 v0.1.5 起的稳定标签读取**标签对应提交**的四个文件，拒绝与标签不一致。先提交并正常推送 main，确认最终候选 SHA 的 macOS 和 Windows Verify 均成功，再将稳定标签指向该 SHA 并推送。不能以旧提交的绿灯替代，也不得在失败时移动已推送标签。
+
+为保留历史重试约定，v0.1.5 之前的标签与所有预发布标签不新增上述 tag→源码版本限制；它们继续在一次性 runner checkout 中同步版本。新稳定版也保留 CI 的防御性同步，不回写仓库或移动标签。FFmpeg/FFprobe 从固定校验值的源码在目标平台构建；安装包不包含本机资料库、测试照片和模型权重。
 
 产物示例：
 

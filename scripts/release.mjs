@@ -91,8 +91,36 @@ export function synchronizeVersion(directory, tag) {
       text.replace(pattern, (_match, before, after) => `${before}${version}${after}`),
     );
   }
-  // Validate every file before changing any of them. Changes stay in the disposable runner checkout.
+  // Validate every file before changing any of them; the caller owns this checkout.
   for (const [name, text] of updates) writeFileSync(path.join(directory, name), text);
+}
+
+// Stable tags from v0.1.5 commit their versions. Older tags and prereleases
+// retain the disposable-checkout synchronization used by historical retries.
+export function requiresCommittedVersion(tag) {
+  const version = releaseVersion(tag);
+  if (version.includes('-')) return false;
+  const [major, minor, patch] = version.split('.').map(Number);
+  return major > 0 || minor > 1 || (minor === 1 && patch >= 5);
+}
+
+export function checkSourceVersion(readSource, tag) {
+  const expected = releaseVersion(tag);
+  const versions = {};
+  for (const name of ['package.json', 'src-tauri/tauri.conf.json'])
+    versions[name] = JSON.parse(readSource(name)).version;
+  for (const [name, pattern] of [
+    ['src-tauri/Cargo.toml', /\[package\]\s*\nname = "travel-gallery"\s*\nversion = "([^"]+)"/g],
+    ['src-tauri/Cargo.lock', /\[\[package\]\]\s*\nname = "travel-gallery"\s*\nversion = "([^"]+)"/g],
+  ]) {
+    const matches = [...readSource(name).matchAll(pattern)];
+    if (matches.length !== 1) throw new Error(`Cannot uniquely locate travel-gallery version in ${name}`);
+    versions[name] = matches[0][1];
+  }
+  for (const [name, version] of Object.entries(versions))
+    if (version !== expected)
+      throw new Error(`Source version mismatch in ${name}: expected ${expected}, got ${version}`);
+  return expected;
 }
 
 export function signingConfig(directory, platform, mode = releaseSigningMode()) {
@@ -345,9 +373,17 @@ async function existingRelease(tag) {
 
 async function main() {
   const [command, platform] = process.argv.slice(2);
-  const tag = process.env.RELEASE_TAG;
+  const tag =
+    process.env.RELEASE_TAG ??
+    (command === 'check-version'
+      ? `v${JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8')).version}`
+      : undefined);
   const version = releaseVersion(tag);
-  if (command === 'check-changelog') {
+  if (command === 'check-version') {
+    console.log(
+      `Source versions match ${checkSourceVersion((name) => readFileSync(path.join(root, name), 'utf8'), tag)}`,
+    );
+  } else if (command === 'check-changelog') {
     console.log(releaseChangelog(readFileSync(path.join(root, 'CHANGELOG.md'), 'utf8'), tag));
   } else if (command === 'resolve') {
     const commit = run('git', ['rev-parse', '--verify', `refs/tags/${tag}^{commit}`]);
@@ -356,6 +392,8 @@ async function main() {
       throw new Error('Release tag moved after the push event.');
     }
     releaseChangelog(run('git', ['show', `${commit}:CHANGELOG.md`]), tag);
+    if (requiresCommittedVersion(tag))
+      checkSourceVersion((name) => run('git', ['show', `${commit}:${name}`]), tag);
     await existingRelease(tag);
     appendFileSync(process.env.GITHUB_OUTPUT, `tag=${tag}\nversion=${version}\ncommit=${commit}\n`);
   } else if (command === 'prepare') {
@@ -456,7 +494,7 @@ async function main() {
     console.log(`Published both verified installers for ${tag} (${commit}).`);
   } else {
     throw new Error(
-      'Usage: node scripts/release.mjs check-changelog|resolve|prepare PLATFORM|collect PLATFORM|publish',
+      'Usage: node scripts/release.mjs check-changelog|check-version|resolve|prepare PLATFORM|collect PLATFORM|publish',
     );
   }
 }

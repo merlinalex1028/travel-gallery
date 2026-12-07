@@ -15,6 +15,8 @@ import {
   signingDescription,
   signingConfig,
   synchronizeVersion,
+  checkSourceVersion,
+  requiresCommittedVersion,
   verifyReleaseArtifacts,
   updateAssetName,
   releaseChangelog,
@@ -206,6 +208,39 @@ test('synchronizes all four versions and keeps unrelated lockfile entries intact
   const lock = readFileSync(path.join(directory, 'src-tauri/Cargo.lock'), 'utf8');
   assert.ok(lock.includes(other));
   assert.match(lock, /name = "travel-gallery"\nversion = "1\.2\.3-beta\.1"/);
+});
+
+test('requires committed source versions only for new stable tags, preserving old and prerelease retries', () => {
+  for (const value of ['v0.1.4', 'v0.0.99', 'v0.1.5-rc.1', 'v2.0.0-beta.1'])
+    assert.equal(requiresCommittedVersion(value), false);
+  for (const value of ['v0.1.5', 'v0.1.6', 'v0.2.0', 'v1.0.0'])
+    assert.equal(requiresCommittedVersion(value), true);
+});
+
+test('checks all four source versions without changing files or unrelated dependencies', (t) => {
+  const directory = fixture(t);
+  const files = {
+    'package.json': '{"name":"travel-gallery","version":"0.1.5"}',
+    'src-tauri/tauri.conf.json': '{"version":"0.1.5"}',
+    'src-tauri/Cargo.toml': '[package]\nname = "travel-gallery"\nversion = "0.1.5"\n',
+    'src-tauri/Cargo.lock':
+      '[[package]]\nname = "other"\nversion = "0.1.0"\n[[package]]\nname = "travel-gallery"\nversion = "0.1.5"\n',
+  };
+  for (const [name, text] of Object.entries(files)) write(directory, name, text);
+  const read = (name) => readFileSync(path.join(directory, name), 'utf8');
+  assert.equal(checkSourceVersion(read, 'v0.1.5'), '0.1.5');
+  for (const [name, text] of Object.entries(files)) {
+    write(directory, name, text.replaceAll('0.1.5', '0.1.4'));
+    assert.throws(() => checkSourceVersion(read, 'v0.1.5'), /Source version mismatch/);
+    write(directory, name, text);
+  }
+  for (const [name, text] of Object.entries(files)) assert.equal(read(name), text);
+  write(
+    directory,
+    'src-tauri/Cargo.lock',
+    files['src-tauri/Cargo.lock'] + '[[package]]\nname = "travel-gallery"\nversion = "0.1.5"\n',
+  );
+  assert.throws(() => checkSourceVersion(read, 'v0.1.5'), /Cannot uniquely locate/);
 });
 
 test('invalid manifest layout fails before changing any version file', (t) => {

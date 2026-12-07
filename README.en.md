@@ -211,6 +211,8 @@ Photo metadata tests generate owned fixtures in Chinese paths and pass UTF-8 arg
 
 Contributor reference documents linked above are currently in Chinese. Both README versions and the website's user guides are available in Chinese and English.
 
+Stable tags from v0.1.5 require all four app source versions to match the tag. Maintainers synchronize and commit them, run `RELEASE_TAG=v0.1.5 node scripts/release.mjs check-version` and the changelog preflight, then push the tag only after both platform Verify jobs pass for the final commit. See the [release guide](docs/RELEASING.md) for historical-tag and prerelease retries.
+
 ## Feedback
 
 [Open an issue](https://github.com/merlinalex1028/travel-gallery/issues) with your platform, app version and reproduction steps. Before sharing screenshots or logs, check for personal photos, file paths and other private information.

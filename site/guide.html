@@ -342,6 +342,11 @@ Get-FileHash .\Travel-Gallery-*-Windows-x64-setup.exe -Algorithm SHA256</code></
         <section id="development">
           <h2>开发与构建</h2>
           <p>
+            从稳定标签 v0.1.5 起，发布前须提交一致的应用源码版本，并通过最终提交的 macOS、Windows Verify
+            后再推标签。版本预检：RELEASE_TAG=v0.1.5 node scripts/release.mjs
+            check-version。历史标签与预发布重试规则见源码发布指南。
+          </p>
+          <p>
             前端为 Vue 3、TypeScript、Pinia 与 Element Plus；原生端为 Rust、Tauri 2 与
             SQLite；官网为独立静态页面。需要 Node.js 22、pnpm 10、Rust stable 以及 Tauri 平台依赖。
           </p>
